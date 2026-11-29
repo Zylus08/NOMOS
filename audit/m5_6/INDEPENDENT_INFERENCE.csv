@@ -1,0 +1,9 @@
+system,class,n_episodes,true_recoveries,fci_errors,abstentions
+Korteweg-de Vries,A,10,9,0,1
+Viscous Burgers,A,10,7,0,3
+Newell-Whitehead-Segel,A,10,5,0,5
+Sine-Gordon Diffusion,B,10,8,0,2
+Rational-Kinetics,B,10,0,0,10
+Exponential Combustion,C,10,0,0,10
+Porous Medium Diffusion,C,10,0,0,10
+Coupled FitzHugh-Nagumo,C,10,0,0,10

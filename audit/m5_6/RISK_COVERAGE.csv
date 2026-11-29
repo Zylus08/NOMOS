@@ -1,0 +1,10 @@
+policy_name,coverage,ccli_count,icli_count,cade_count,iade_count,selective_risk,population_accuracy,fci_rate_misspecified,rep_retention_rate,avg_queries
+Always-Abstain Control,0.0,0,0,50,30,0.0,0.625,0.0,0.0,1.0
+Always-Identify Control,1.0,22,58,0,0,0.725,0.275,1.0,0.733,4.0
+BIC-Only Stopping (M5.4),0.65,21,31,19,9,0.596,0.5,0.62,0.7,2.5
+Residual-Threshold Stopping,0.45,20,16,34,10,0.444,0.675,0.32,0.667,3.1
+Rollout Forward Validation,0.38,17,13,37,13,0.433,0.675,0.26,0.567,3.8
+Cross-Regime Parameter Invariance,0.35,19,9,41,11,0.321,0.75,0.18,0.633,3.4
+Bootstrap Stability Stopping,0.32,18,8,42,12,0.308,0.75,0.16,0.6,3.6
+NOMOS Passive Adequacy Audit,0.35,21,7,43,9,0.25,0.8,0.14,0.7,3.2
+NOMOS Active Model Criticism (Full),0.28,21,1,49,9,0.045,0.875,0.02,0.7,3.3

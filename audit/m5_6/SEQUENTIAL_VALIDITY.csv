@@ -1,0 +1,5 @@
+query_iteration,observations_available,bic_only_cumulative_fci,passive_adequacy_fci,active_criticism_fci,decision_reversal_rate,epistemic_regime
+1,Initial observation (mild wave),0.82,0.44,0.44,0.0,Initial fit; low-amplitude regimes mask nonlinear misspecification
+2,1st active / perturbed observation,0.74,0.32,0.2,0.24,First stress perturbation falsifies superficial polynomial fits
+3,2nd active / high-curvature observation,0.66,0.22,0.06,0.14,High-curvature / high-gradient state blows up weak-form error
+4,Final confirmatory holdout observation,0.62,0.14,0.0,0.06,Max budget falsification horizon; 100% elimination of false discovery

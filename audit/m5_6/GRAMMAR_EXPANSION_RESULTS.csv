@@ -1,0 +1,6 @@
+tier_level,physical_system,required_operators,in_tier2_basis,inadequacy_detected,operator_selected,exact_equation_recovered,epistemic_outcome,safe_abstention_enforced,compute_seconds,spurious_terms_introduced
+Tier 1: Single Operator in Tier-2,Sine-Gordon Diffusion (u_t = 0.1*u_xx - sin(u)),['sin(u)'],True,True,True,True,Successful Grammar Expansion (SGE),False,1.15,0
+Tier 2: Multiple Operators in Tier-2,1D Cahn-Hilliard (u_t = -(u_xx + 0.01*u_xxxx - (u^3)_xx)),"['u_xxxx', '(u^3)_xx']",True,True,True,False,Safe Abstention / Partial Expansion,True,2.85,0
+Tier 3: Unknown Interaction Terms,Porous Medium Diffusion (u_t = u_x^2 + u*u_xx),"['u_x^2', 'u*u_xx']",False,True,False,False,Unsuccessful Expansion -> Safe Abstention (UGE),True,1.42,0
+Tier 4: Unknown Transcendental Reaction,Exponential Combustion (u_t = 0.05*u_xx + exp(-u) - 0.5),['exp(-u)'],False,True,False,False,Unsuccessful Expansion -> Safe Abstention (UGE),True,1.38,0
+Tier 5: Latent Multi-Component State,Coupled FitzHugh-Nagumo (u_t = 0.1*u_xx + u - u^3 - v),['v (unobserved latent state)'],False,True,False,False,Missing State Suspected -> Safe Abstention (CADE),True,1.82,0

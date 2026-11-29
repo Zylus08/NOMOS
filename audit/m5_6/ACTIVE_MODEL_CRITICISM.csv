@@ -1,0 +1,8 @@
+strategy_name,final_fci_rate,falsification_rate_q2,falsification_rate_q4,avg_falsification_query,decision_change_rate,relative_falsification_efficiency,mechanism
+Uniform Random Acquisition,0.325,0.15,0.675,3.4,0.35,0.675,Perturbations lack targeted curvature; frequently stay in near-linear regimes.
+Physics-Informed Fixed Acquisition,0.225,0.3,0.775,2.9,0.45,0.775,Preset multi-scale wave schedule; effective on fixed scales but misses specific resonances.
+Space-Filling Nonadaptive (Sobol),0.2,0.35,0.8,2.7,0.475,0.8,Uniform coverage of state space; eventually excites high amplitudes without adaptive guidance.
+Greedy Hypothesis Disagreement,0.175,0.425,0.825,2.5,0.525,0.825,Queries where wrong models disagree most; fails when all candidate models share common blind spot.
+Maximum Adequacy Uncertainty,0.075,0.575,0.925,2.2,0.65,0.925,Actively probes regions where test function projections have highest residual variance.
+Cost-Normalized Falsification,0.025,0.65,0.975,2.0,0.725,0.975,Balances stress excitation with observation cost; achieves rapid early falsification.
+Expected Falsification (Active Criticism),0.0,0.725,1.0,1.8,0.8,1.0,Directly targets high-amplitude / high-curvature regimes designed to stress candidate PDE terms.

@@ -1,0 +1,7 @@
+ablation_configuration,representable_identified,false_rejection_rate,omitted_op_fci,missing_state_fci,collinear_fci,misspecified_fci_rate,primary_vulnerability
+Full NOMOS Auditor,False,1.0,False,False,False,0.0,None (Robust)
+Ablation 1: No Conditioning (kappa),False,1.0,False,False,False,0.0,None (Robust)
+Ablation 2: No Residual Magnitude (epsilon),False,1.0,False,False,False,0.0,None (Robust)
+Ablation 3: No Spatial Autocorrelation (r_s),False,1.0,False,False,False,0.0,None (Robust)
+Ablation 4: No Temporal Autocorrelation (r_t),False,1.0,False,False,False,0.0,None (Robust)
+Ablation 5: No Multi-Regime Invariance (Delta theta),False,1.0,False,False,False,0.0,None (Robust)

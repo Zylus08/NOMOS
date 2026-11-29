@@ -1,0 +1,9 @@
+shift_category,condition,representable_accuracy,misspecified_fci_rate,adequacy_transfer_status,mechanism
+Nominal Baseline (Reference),"Gaussian Noise (sigma=0.01), Nx=64, T=0.2, Spectral Solver",0.8,0.0,CERTIFIED (Optimal),Nominal calibration reference operating point.
+Noise Distribution Shift,"Heavy-Tailed Student-t Noise (df=3, scale=0.01, non-Gaussian outliers)",0.7,0.0,ROBUST TRANSFER,Weak-form test function integration naturally filters out point-wise non-Gaussian outliers.
+Spatial Grid Resolution Shift (Coarse),"Coarse Grid Resolution (Nx=32 points, high aliasing)",0.5,0.0,CONSERVATIVE TRANSFER,"Quadrature error elevates weak-form residual, shifting decisions safely toward abstention."
+Spatial Grid Resolution Shift (Fine),"High-Density Grid Resolution (Nx=128 points, spectral precision)",0.9,0.0,ENHANCED TRANSFER,Higher resolution sharpens separation between true physics and Taylor polynomial errors.
+Observation Horizon Shift (Short),"Compressed Horizon (T=0.05, 11 steps, localized dynamics)",0.6,0.1,MILD SENSITIVITY,Short time horizons do not allow full temporal phase evolution to manifest.
+Observation Horizon Shift (Extended),"Extended Horizon (T=1.0, 101 steps, multi-soliton interaction)",0.9,0.0,CERTIFIED (Optimal),Longer horizons completely expose structural misspecifications over time.
+Extreme Physical Parameter Regime (Stiff Shock),"Low-Viscosity Steep Shock (Burgers nu=0.01, steep gradient)",0.6,0.0,ROBUST TRANSFER,Steep shocks induce high spatial derivatives; system abstains rather than inventing spurious terms.
+Numerical Solver Discretization Shift,2nd-Order Central Finite Difference Solver instead of Spectral RK4,0.7,0.0,ROBUST TRANSFER,Finite difference numerical dispersion is absorbed into weak-form integration without false discoveries.
