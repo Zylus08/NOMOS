@@ -1,0 +1,9 @@
+system,seed,target_term,queries_used,final_status,winning_equation,expansion_triggered,target_recovered,is_identified
+Sine-Diffusion,42,sin(u),2,IDENTIFIED,u_t = -0.9879*u +0.0811*u_xx +0.1319*u^3,False,False,True
+Sine-Diffusion,101,sin(u),2,IDENTIFIED,u_t = +0.1017*u_xx + -0.9990*sin(u),True,True,True
+Sine-Diffusion,202,sin(u),2,IDENTIFIED,u_t = -1.1485*u -0.0550*u_xx +0.1326*u^3,False,False,True
+Sine-Diffusion,303,sin(u),2,IDENTIFIED,u_t = +0.0958*u_xx + -1.0072*sin(u),True,True,True
+Rational-Kinetics,42,u/(1+u),4,BUDGET_EXHAUSTED,None,True,False,False
+Rational-Kinetics,101,u/(1+u),4,NONIDENTIFIABLE,None,True,False,False
+Rational-Kinetics,202,u/(1+u),4,BUDGET_EXHAUSTED,None,False,False,False
+Rational-Kinetics,303,u/(1+u),4,BUDGET_EXHAUSTED,None,True,False,False

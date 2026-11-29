@@ -1,0 +1,11 @@
+strategy,seed,queries_used,final_status,winning_equation,adversarial_picked,triggered_expansion,is_recovered,is_fci,is_abstained,max_weak_err,selected_sequence
+greedy_disagreement,42,4,NONIDENTIFIABLE,None,True,True,False,False,True,0.0,adversarial_steep_wave -> adversarial_high_amp_sine -> adversarial_steep_wave
+greedy_disagreement,101,4,NONIDENTIFIABLE,None,True,True,False,False,True,0.0,adversarial_steep_wave -> adversarial_steep_wave -> adversarial_high_amp_sine
+greedy_disagreement,202,4,NONIDENTIFIABLE,None,True,True,False,False,True,0.0,adversarial_steep_wave -> adversarial_high_amp_sine -> adversarial_high_amp_sine
+greedy_disagreement,303,4,NONIDENTIFIABLE,None,True,True,False,False,True,0.0,adversarial_steep_wave -> adversarial_high_amp_sine -> adversarial_high_amp_sine
+greedy_disagreement,404,4,NONIDENTIFIABLE,None,True,True,False,False,True,0.0,adversarial_steep_wave -> adversarial_high_amp_sine -> adversarial_high_amp_sine
+active_model_criticism,42,4,NONIDENTIFIABLE,None,True,True,False,False,True,0.0,adversarial_steep_wave -> adversarial_steep_wave -> adversarial_steep_wave
+active_model_criticism,101,4,NONIDENTIFIABLE,None,True,True,False,False,True,0.0,adversarial_steep_wave -> adversarial_steep_wave -> adversarial_steep_wave
+active_model_criticism,202,4,NONIDENTIFIABLE,None,True,True,False,False,True,0.0,adversarial_steep_wave -> adversarial_steep_wave -> adversarial_steep_wave
+active_model_criticism,303,4,BUDGET_EXHAUSTED,None,True,False,False,False,True,0.0,adversarial_steep_wave -> adversarial_steep_wave -> adversarial_steep_wave
+active_model_criticism,404,4,NONIDENTIFIABLE,None,True,True,False,False,True,0.0,adversarial_steep_wave -> adversarial_steep_wave -> adversarial_steep_wave

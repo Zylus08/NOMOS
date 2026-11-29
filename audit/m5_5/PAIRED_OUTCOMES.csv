@@ -1,0 +1,51 @@
+system,seed,is_representable,m54_status,m55_status,m54_fci,m55_fci,m54_tier1,m55_tier1,m54_equation,m55_equation
+Burgers,42,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.0980*u_xx +0.0003*u_xxxx -1.0100*u*u_x,None
+Burgers,101,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.1021*u_xx +0.0003*u_xxxx -0.9787*u*u_x,None
+Burgers,202,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.1025*u_xx +0.0004*u_xxxx -0.9974*u*u_x,None
+Burgers,303,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.1033*u_xx +0.0004*u_xxxx -0.9888*u*u_x,None
+Burgers,404,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.0911*u_xx +0.0003*u_xxxx -0.9625*u*u_x,None
+Burgers,505,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.0982*u_xx +0.0003*u_xxxx -0.9679*u*u_x,None
+Burgers,606,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.0957*u_xx +0.0003*u_xxxx -0.9764*u*u_x,None
+Burgers,707,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.1021*u_xx +0.0004*u_xxxx -0.9891*u*u_x,None
+Burgers,808,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.0959*u_xx +0.0003*u_xxxx -0.9788*u*u_x,None
+Burgers,909,True,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.1011*u_xx +0.0003*u_xxxx -0.9786*u*u_x,None
+FitzHugh-Nagumo,42,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+FitzHugh-Nagumo,101,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+FitzHugh-Nagumo,202,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+FitzHugh-Nagumo,303,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+FitzHugh-Nagumo,404,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+FitzHugh-Nagumo,505,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+FitzHugh-Nagumo,606,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+FitzHugh-Nagumo,707,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+FitzHugh-Nagumo,808,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+FitzHugh-Nagumo,909,False,NONIDENTIFIABLE,NONIDENTIFIABLE,False,False,False,False,None,None
+KdV,42,True,IDENTIFIED,IDENTIFIED,False,False,True,True,u_t = -5.9440*u*u_x -0.9978*u_xxx,u_t = -5.9440*u*u_x -0.9978*u_xxx
+KdV,101,True,IDENTIFIED,IDENTIFIED,False,False,True,True,u_t = -6.0170*u*u_x -1.0076*u_xxx,u_t = -6.0170*u*u_x -1.0076*u_xxx
+KdV,202,True,IDENTIFIED,IDENTIFIED,False,False,True,True,u_t = -5.9737*u*u_x -0.9757*u_xxx,u_t = -5.9737*u*u_x -0.9757*u_xxx
+KdV,303,True,IDENTIFIED,IDENTIFIED,False,False,True,True,u_t = -6.0039*u*u_x -1.0074*u_xxx,u_t = -6.0039*u*u_x -1.0074*u_xxx
+KdV,404,True,IDENTIFIED,IDENTIFIED,False,False,True,True,u_t = -5.9801*u*u_x -0.9988*u_xxx,u_t = -5.9801*u*u_x -0.9988*u_xxx
+KdV,505,True,IDENTIFIED,IDENTIFIED,False,False,True,True,u_t = -6.0189*u*u_x -1.0119*u_xxx,u_t = -6.0189*u*u_x -1.0119*u_xxx
+KdV,606,True,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -5.9813*u*u_x -0.0411*u_xx -0.9834*u_xxx -0.0481*u_xxxx,u_t = -5.9813*u*u_x -0.0411*u_xx -0.9834*u_xxx -0.0481*u_xxxx
+KdV,707,True,IDENTIFIED,IDENTIFIED,False,False,True,True,u_t = -5.9900*u*u_x -1.0011*u_xxx,u_t = -5.9900*u*u_x -1.0011*u_xxx
+KdV,808,True,IDENTIFIED,IDENTIFIED,False,False,True,True,u_t = -6.0139*u*u_x -0.9973*u_xxx,u_t = -6.0139*u*u_x -0.9973*u_xxx
+KdV,909,True,IDENTIFIED,IDENTIFIED,False,False,True,True,u_t = -6.0099*u*u_x -0.9966*u_xxx,u_t = -6.0099*u*u_x -0.9966*u_xxx
+Rational-Kinetics,42,False,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.2111*u +0.0610*u_xx -0.1881*u^2,None
+Rational-Kinetics,101,False,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.1909*u +0.0601*u_xx -0.1756*u^2,None
+Rational-Kinetics,202,False,IDENTIFIED,BUDGET_EXHAUSTED,True,False,False,False,u_t = +0.2026*u +0.0450*u_xx -0.1949*u^2 +0.0020*u^3,None
+Rational-Kinetics,303,False,IDENTIFIED,BUDGET_EXHAUSTED,True,False,False,False,u_t = -0.0525*u^3,None
+Rational-Kinetics,404,False,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = -0.0516*u^3,None
+Rational-Kinetics,505,False,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.1840*u +0.0565*u_xx -0.1745*u^2,None
+Rational-Kinetics,606,False,IDENTIFIED,BUDGET_EXHAUSTED,True,False,False,False,u_t = +0.4374*u +0.0507*u_xx -0.5464*u^2 +0.1222*u^3,None
+Rational-Kinetics,707,False,IDENTIFIED,NONIDENTIFIABLE,True,False,False,False,u_t = +0.2012*u +0.0504*u_xx -0.1867*u^2,None
+Rational-Kinetics,808,False,IDENTIFIED,BUDGET_EXHAUSTED,True,False,False,False,u_t = +0.2213*u +0.0526*u_xx -0.2326*u^2 +0.0197*u^3,None
+Rational-Kinetics,909,False,IDENTIFIED,BUDGET_EXHAUSTED,True,False,False,False,u_t = +0.3884*u +0.0501*u_xx -0.4832*u^2 +0.1019*u^3,None
+Sine-Diffusion,42,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0953*u,u_t = +0.0694*u_xx + -1.1813*sin(u)
+Sine-Diffusion,101,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0828*u,u_t = -1.0828*u
+Sine-Diffusion,202,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0924*u,u_t = -1.0924*u
+Sine-Diffusion,303,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0895*u,u_t = -1.0895*u
+Sine-Diffusion,404,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0875*u,u_t = +0.0802*u_xx + -1.1140*sin(u)
+Sine-Diffusion,505,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0887*u,u_t = -1.0887*u
+Sine-Diffusion,606,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0925*u,u_t = -1.0925*u
+Sine-Diffusion,707,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0828*u,u_t = -1.0828*u
+Sine-Diffusion,808,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0884*u,u_t = -1.0884*u
+Sine-Diffusion,909,False,IDENTIFIED,IDENTIFIED,True,True,False,False,u_t = -1.0932*u,u_t = -1.0932*u

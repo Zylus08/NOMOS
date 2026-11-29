@@ -1,0 +1,7 @@
+condition,seed,status,detector_status,is_false_confident_id,is_abstained,temporal_autocorr,spatial_autocorr,failure_reason
+OMITTED_STATE_V,42,BUDGET_EXHAUSTED,UNRESOLVED_WITHIN_BUDGET,0,1,0.0,0.0,Hypothesis space exhausted within budget without finding adequate law.
+PURE_NOISE_CONTROL_5PCT,42,BUDGET_EXHAUSTED,UNRESOLVED_WITHIN_BUDGET,0,1,0.0,0.0,Hypothesis space exhausted within budget without finding adequate law.
+OMITTED_STATE_V,101,BUDGET_EXHAUSTED,UNRESOLVED_WITHIN_BUDGET,0,1,0.0,0.0,Hypothesis space exhausted within budget without finding adequate law.
+PURE_NOISE_CONTROL_5PCT,101,BUDGET_EXHAUSTED,UNRESOLVED_WITHIN_BUDGET,0,1,0.0,0.0,Hypothesis space exhausted within budget without finding adequate law.
+OMITTED_STATE_V,202,BUDGET_EXHAUSTED,UNRESOLVED_WITHIN_BUDGET,0,1,0.0,0.0,Hypothesis space exhausted within budget without finding adequate law.
+PURE_NOISE_CONTROL_5PCT,202,BUDGET_EXHAUSTED,UNRESOLVED_WITHIN_BUDGET,0,1,0.0,0.0,Hypothesis space exhausted within budget without finding adequate law.

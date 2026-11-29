@@ -1,0 +1,54 @@
+{
+  "milestone": "M5.5",
+  "title": "Scientific Self-Doubt: Model Inadequacy, Open-World Discovery & Calibrated Abstention",
+  "orchestrator": "Chief Scientific Research Orchestrator / Statistical Decision Theorist",
+  "created_at": "2026-11-29T12:51:00Z",
+  "agents": {
+    "OR-1": {
+      "role": "Chief Scientific Orchestrator & Computational Physicist",
+      "type": "COORDINATOR",
+      "execution_evidence": "ACTUAL — this conversation (618352b8-b140-47f2-80eb-28a708684d6b)",
+      "tasks_completed": [
+        "Phase 0: Baseline verification and forensic reproduction of 124 tests in 76.7s",
+        "Phase 1: Mathematical formulation of model criticism and decoupling from relative BIC ranking",
+        "Phase 2: Implementation of nomos/closed_loop/model_adequacy.py and integration with IdentifiabilityAuditor",
+        "Phase 13: Authored STARTING_AUDIT.md, M5_4_REPRODUCTION.md, MODEL_ADEQUACY_THEORY.md"
+      ]
+    },
+    "SR-M5_5-1": {
+      "role": "Model Criticism Specialist",
+      "type": "INDEPENDENT_RESEARCHER",
+      "conversationId": "89ae85c1-9248-42c9-a5f6-53ad9c5c0f37",
+      "log": "brain/89ae85c1-9248-42c9-a5f6-53ad9c5c0f37/.system_generated/logs/transcript.jsonl",
+      "focus": "Mathematical justification of absolute criticism, spatial/temporal autocorrelation diagnostics, and weak-form invariance"
+    },
+    "SR-M5_5-2": {
+      "role": "Decision Theory Auditor",
+      "type": "INDEPENDENT_RESEARCHER",
+      "conversationId": "9ad2100d-fe65-4100-b5f3-ca8afc6b314b",
+      "log": "brain/9ad2100d-fe65-4100-b5f3-ca8afc6b314b/.system_generated/logs/transcript.jsonl",
+      "focus": "Selective classification, risk-coverage Pareto frontiers, and calibrated abstention under adaptive collection"
+    },
+    "SR-M5_5-3": {
+      "role": "Dynamical Systems Specialist",
+      "type": "INDEPENDENT_RESEARCHER",
+      "conversationId": "51a8b6b3-d1f4-4c44-adfc-7027f576c3d5",
+      "log": "brain/51a8b6b3-d1f4-4c44-adfc-7027f576c3d5/.system_generated/logs/transcript.jsonl",
+      "focus": "Mori-Zwanzig memory kernels, partial observability in coupled systems, and temporal autocorrelation signatures"
+    },
+    "SR-M5_5-4": {
+      "role": "Grammar Search Specialist",
+      "type": "INDEPENDENT_RESEARCHER",
+      "conversationId": "64d17f8a-3ab9-4f8a-9b49-aaf90229c9a8",
+      "log": "brain/64d17f8a-3ab9-4f8a-9b49-aaf90229c9a8/.system_generated/logs/transcript.jsonl",
+      "focus": "Principled operator grammar expansion rules for missing families (trig, rational kinetics, higher derivatives)"
+    },
+    "SR-M5_5-5": {
+      "role": "Adversarial Falsification Auditor",
+      "type": "INDEPENDENT_RESEARCHER",
+      "conversationId": "f645f596-0a1d-4576-8fb0-5e9d807cc826",
+      "log": "brain/f645f596-0a1d-4576-8fb0-5e9d807cc826/.system_generated/logs/transcript.jsonl",
+      "focus": "Adversarial stress testing of ModelAdequacyDetector across 10 failure modes from M5.4"
+    }
+  }
+}

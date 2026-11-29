@@ -124,7 +124,9 @@ class WeakFormPDEDiscovery:
         }
 
     def build_weak_form_system(
-        self, field: SpatiotemporalField
+        self,
+        field: SpatiotemporalField,
+        candidate_features: Optional[List[str]] = None,
     ) -> Tuple[np.ndarray, np.ndarray, List[str]]:
         """
         Build WSINDy linear system G * Xi = b using space-time quadrature.
@@ -144,7 +146,11 @@ class WeakFormPDEDiscovery:
         rng = np.random.RandomState(self.random_seed)
 
         # Candidate feature names
-        feature_names = ["u", "u_x", "u_xx", "u_xxx", "u_xxxx", "u*u_x", "u^2", "u^3", "(u^3)_xx"]
+        if candidate_features is not None:
+            feature_names = list(candidate_features)
+        else:
+            feature_names = ["u", "u_x", "u_xx", "u_xxx", "u_xxxx", "u*u_x", "u^2", "u^3", "(u^3)_xx"]
+
         P = len(feature_names)
         K = self.num_test_functions
 
@@ -164,40 +170,47 @@ class WeakFormPDEDiscovery:
             # Target b_k = <u_t, phi> = - <u, phi_t>
             b[k_idx] = -float(np.sum(U * tf["phi_t"]) * dx * dt)
 
-            # Feature 0: <u, phi> = int u * phi dx dt
-            G[k_idx, 0] = float(np.sum(U * tf["phi"]) * dx * dt)
-
-            # Feature 1: <u_x, phi> = - <u, phi_x>
-            G[k_idx, 1] = -float(np.sum(U * tf["phi_x"]) * dx * dt)
-
-            # Feature 2: <u_xx, phi> = <u, phi_xx>
-            G[k_idx, 2] = float(np.sum(U * tf["phi_xx"]) * dx * dt)
-
-            # Feature 3: <u_xxx, phi> = - <u, phi_xxx>
-            G[k_idx, 3] = -float(np.sum(U * tf["phi_xxx"]) * dx * dt)
-
-            # Feature 4: <u_xxxx, phi> = <u, phi_xxxx>
-            G[k_idx, 4] = float(np.sum(U * tf["phi_xxxx"]) * dx * dt)
-
-            # Feature 5: <u * u_x, phi> = 1/2 <(u^2)_x, phi> = - 1/2 <u^2, phi_x>
-            G[k_idx, 5] = -0.5 * float(np.sum((U**2) * tf["phi_x"]) * dx * dt)
-
-            # Feature 6: <u^2, phi>
-            G[k_idx, 6] = float(np.sum((U**2) * tf["phi"]) * dx * dt)
-
-            # Feature 7: <u^3, phi>
-            G[k_idx, 7] = float(np.sum((U**3) * tf["phi"]) * dx * dt)
-
-            # Feature 8: <(u^3)_xx, phi> = <u^3, phi_xx>
-            G[k_idx, 8] = float(np.sum((U**3) * tf["phi_xx"]) * dx * dt)
+            for p_idx, fname in enumerate(feature_names):
+                if fname == "u":
+                    G[k_idx, p_idx] = float(np.sum(U * tf["phi"]) * dx * dt)
+                elif fname == "u_x":
+                    G[k_idx, p_idx] = -float(np.sum(U * tf["phi_x"]) * dx * dt)
+                elif fname == "u_xx":
+                    G[k_idx, p_idx] = float(np.sum(U * tf["phi_xx"]) * dx * dt)
+                elif fname == "u_xxx":
+                    G[k_idx, p_idx] = -float(np.sum(U * tf["phi_xxx"]) * dx * dt)
+                elif fname == "u_xxxx":
+                    G[k_idx, p_idx] = float(np.sum(U * tf["phi_xxxx"]) * dx * dt)
+                elif fname == "u*u_x":
+                    G[k_idx, p_idx] = -0.5 * float(np.sum((U**2) * tf["phi_x"]) * dx * dt)
+                elif fname == "u^2":
+                    G[k_idx, p_idx] = float(np.sum((U**2) * tf["phi"]) * dx * dt)
+                elif fname == "u^3":
+                    G[k_idx, p_idx] = float(np.sum((U**3) * tf["phi"]) * dx * dt)
+                elif fname == "(u^3)_xx":
+                    G[k_idx, p_idx] = float(np.sum((U**3) * tf["phi_xx"]) * dx * dt)
+                elif fname == "sin(u)":
+                    G[k_idx, p_idx] = float(np.sum(np.sin(U) * tf["phi"]) * dx * dt)
+                elif fname == "cos(u)":
+                    G[k_idx, p_idx] = float(np.sum(np.cos(U) * tf["phi"]) * dx * dt)
+                elif fname in ("u/(1+u)", "u/(1+|u|)"):
+                    G[k_idx, p_idx] = float(np.sum((U / (1.0 + np.abs(U))) * tf["phi"]) * dx * dt)
+                elif fname in ("exp(-u)", "exp_act"):
+                    G[k_idx, p_idx] = float(np.sum(np.exp(-np.clip(U, -10.0, 10.0)) * tf["phi"]) * dx * dt)
+                else:
+                    G[k_idx, p_idx] = 0.0
 
         return G, b, feature_names
 
-    def fit(self, field: SpatiotemporalField) -> PDEDiscoveryResult:
+    def fit(
+        self,
+        field: SpatiotemporalField,
+        candidate_features: Optional[List[str]] = None,
+    ) -> PDEDiscoveryResult:
         import time
 
         t0 = time.time()
-        G, b, feature_names = self.build_weak_form_system(field)
+        G, b, feature_names = self.build_weak_form_system(field, candidate_features=candidate_features)
 
         # STLSQ on integral matrix
         opt = STLSQ(

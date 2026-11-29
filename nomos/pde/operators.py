@@ -242,4 +242,10 @@ def compute_pde_derivatives_matrix(
     derivs["u^2*u_x"] = (u**2) * derivs["u_x"]
     derivs["u_x^2"] = derivs["u_x"] ** 2
 
+    # Expanded transcendental and saturating operator families
+    derivs["sin(u)"] = np.sin(u)
+    derivs["cos(u)"] = np.cos(u)
+    derivs["u/(1+u)"] = u / (1.0 + np.abs(u))
+    derivs["exp(-u)"] = np.exp(-np.clip(u, -10.0, 10.0))
+
     return derivs

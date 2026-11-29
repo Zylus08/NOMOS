@@ -15,6 +15,7 @@ from nomos.closed_loop.portfolio import ScientificHypothesis, HypothesisPortfoli
 from nomos.closed_loop.oracle import SimulationOracle, ExperimentRequest, ExperimentResponse, ExperimentCost
 from nomos.closed_loop.acquisition import ExperimentAcquisitionEngine, AcquisitionStrategy
 from nomos.closed_loop.diagnostics import IdentifiabilityStatus, IdentifiabilityAuditor
+from nomos.closed_loop.model_adequacy import ScientificAction
 from nomos.pde.weak_form import WeakFormPDEDiscovery
 from nomos.pde.weak_form_2d import WeakForm2DPDEDiscovery
 from nomos.pde.symbolic_search import DifferentialBeamSearch
@@ -72,6 +73,8 @@ class ClosedLoopController:
         dimension: int = 1,
         target_channel: str = "u",
         candidate_library: Optional[List[str]] = None,
+        lambda_falsify: float = 0.5,
+        enable_adequacy_audit: bool = True,
     ):
         self.oracle = oracle
         self.max_budget = int(max_budget)
@@ -84,8 +87,10 @@ class ClosedLoopController:
         self.random_seed = int(random_seed)
         self.dimension = int(dimension)
         self.target_channel = target_channel
+        self.lambda_falsify = float(lambda_falsify)
+        self.enable_adequacy_audit = bool(enable_adequacy_audit)
         if candidate_library is not None:
-            self.candidate_library = candidate_library
+            self.candidate_library = list(candidate_library)
         elif self.dimension == 2:
             self.candidate_library = ["lap_u", "lap_v", "lap_omega", "u", "v", "u^2", "u^3", "u*v^2", "u^2*v", "1", "advection_omega"]
         else:
@@ -93,8 +98,12 @@ class ClosedLoopController:
 
         # Subsystems
         self.portfolio = HypothesisPortfolio()
-        self.acquisition = ExperimentAcquisitionEngine(strategy=self.strategy, random_seed=self.random_seed)
-        self.auditor = IdentifiabilityAuditor()
+        self.acquisition = ExperimentAcquisitionEngine(
+            strategy=self.strategy,
+            random_seed=self.random_seed,
+            lambda_falsify=self.lambda_falsify,
+        )
+        self.auditor = IdentifiabilityAuditor(enable_adequacy_audit=self.enable_adequacy_audit)
 
         # State storage
         self.observed_fields: List[SpatiotemporalField] = []
@@ -127,7 +136,11 @@ class ClosedLoopController:
 
         # Audit stopping condition immediately after initialization
         status, winning_h, diag = self.auditor.audit_portfolio(
-            self.portfolio, self.oracle.query_count, self.max_budget
+            self.portfolio,
+            self.oracle.query_count,
+            self.max_budget,
+            observed_fields=self.observed_fields,
+            noise_level=self.noise_level,
         )
 
         # Iterative Closed-Loop Cycle: bounded strictly by total oracle query budget
@@ -169,9 +182,29 @@ class ClosedLoopController:
 
             # STAGE 5: STOPPING AUDIT
             status, winning_h, diag = self.auditor.audit_portfolio(
-                self.portfolio, self.oracle.query_count, self.max_budget
+                self.portfolio,
+                self.oracle.query_count,
+                self.max_budget,
+                observed_fields=self.observed_fields,
+                noise_level=self.noise_level,
             )
 
+            # If ModelAdequacyDetector flags EXPAND_HYPOTHESIS_SPACE, trigger autonomous grammar expansion
+            if diag.get("action") == ScientificAction.EXPAND_HYPOTHESIS_SPACE.value:
+                added = self._expand_grammar_and_rehypothesize(resp.field, iteration)
+                if added > 0:
+                    falsified_exp, supported_exp = self._update_and_validate_hypotheses(resp.field, req.experiment_id, iteration)
+                    falsified.extend(falsified_exp)
+                    supported.extend(supported_exp)
+                    status, winning_h, diag = self.auditor.audit_portfolio(
+                        self.portfolio,
+                        self.oracle.query_count,
+                        self.max_budget,
+                        observed_fields=self.observed_fields,
+                        noise_level=self.noise_level,
+                    )
+
+            active_hyps = self.portfolio.get_active()
             top_str = active_hyps[0].equation_str if active_hyps else None
 
             # Record step trace
@@ -246,7 +279,7 @@ class ClosedLoopController:
             # 1. Multi-threshold WSINDy discovery
             for thresh in [0.015, 0.045, 0.12]:
                 wsindy = WeakFormPDEDiscovery(num_test_functions=80, threshold=thresh, random_seed=self.random_seed)
-                res_w = wsindy.fit(field)
+                res_w = wsindy.fit(field, candidate_features=self.candidate_library)
                 if res_w.coefficients:
                     h_wsindy = ScientificHypothesis(
                         id=f"hyp_wsindy_{'_'.join(sorted(res_w.coefficients.keys()))}",
@@ -281,7 +314,7 @@ class ClosedLoopController:
             # 3. Autonomous Parsimonious Sub-model Proposal (Zero Leakage)
             # Fits single-term candidates directly from weak-form observations using least squares
             ws_base = WeakFormPDEDiscovery(num_test_functions=80, threshold=0.045, random_seed=self.random_seed)
-            G, b, fnames = ws_base.build_weak_form_system(field)
+            G, b, fnames = ws_base.build_weak_form_system(field, candidate_features=self.candidate_library)
             var_b = float(np.var(b)) + 1e-12
             N_pts = len(field.u.flatten())
 
@@ -378,7 +411,7 @@ class ClosedLoopController:
             wsindy = WeakFormPDEDiscovery(num_test_functions=60, threshold=0.03, random_seed=self.random_seed)
             field_systems = []
             for f in self.observed_fields:
-                G_f, b_f, fnames_f = wsindy.build_weak_form_system(f)
+                G_f, b_f, fnames_f = wsindy.build_weak_form_system(f, candidate_features=self.candidate_library)
                 var_f = float(np.var(b_f)) + 1e-12
                 field_systems.append((G_f, b_f, fnames_f, var_f))
 
@@ -457,3 +490,102 @@ class ClosedLoopController:
                     supported.append(h.id)
 
         return falsified, supported
+
+    def _expand_grammar_and_rehypothesize(self, field: SpatiotemporalField, iteration: int) -> int:
+        """
+        Autonomous recovery mechanism for diagnosed model inadequacy.
+        When ModelAdequacyDetector signals EXPAND_HYPOTHESIS_SPACE, systematically expands
+        the candidate grammar with transcendental, rational, and higher-order differential operators:
+          1. Trigonometric: 'sin(u)', 'cos(u)'
+          2. Rational kinetics: 'u/(1+u)'
+          3. Higher-order spatial derivatives: 'u_xxxx'
+        Fits new hypotheses on the observed field and registers them in the portfolio.
+        Returns count of newly registered candidate laws.
+        """
+        expansion_operators = ["sin(u)", "cos(u)", "u/(1+u)", "u_xxxx"]
+        added_count = 0
+
+        # Expand candidate library
+        for op in expansion_operators:
+            if op not in self.candidate_library:
+                self.candidate_library.append(op)
+
+        if self.dimension == 1:
+            # 1. WSINDy fits across multiple thresholds with expanded library
+            for thresh in [0.015, 0.035, 0.08]:
+                wsindy = WeakFormPDEDiscovery(num_test_functions=80, threshold=thresh, random_seed=self.random_seed)
+                res_w = wsindy.fit(field, candidate_features=self.candidate_library)
+                if res_w.coefficients:
+                    h_expanded = ScientificHypothesis(
+                        id=f"hyp_expand_wsindy_{'_'.join(sorted(res_w.coefficients.keys()))}",
+                        equation_str=res_w.discovered_equation,
+                        features=res_w.feature_names,
+                        parameters=res_w.coefficients.copy(),
+                        complexity=len(res_w.coefficients) * 2,
+                        origin=f"expanded_grammar_thresh_{thresh}_iter{iteration}",
+                        train_mse=res_w.residual_norm**2,
+                        val_mse=res_w.residual_norm**2,
+                        bic=float(len(field.u.flatten()) * np.log(res_w.residual_norm**2 + 1e-12) + len(res_w.coefficients) * np.log(len(field.u.flatten()))),
+                    )
+                    self._register_or_update_hypothesis(h_expanded)
+                    added_count += 1
+
+            # 2. Parsimonious combination discovery (e.g., diffusion + expanded operator)
+            ws_base = WeakFormPDEDiscovery(num_test_functions=80, threshold=0.03, random_seed=self.random_seed)
+            G, b, fnames = ws_base.build_weak_form_system(field, candidate_features=self.candidate_library)
+            var_b = float(np.var(b)) + 1e-12
+            N_pts = len(field.u.flatten())
+
+            for exp_op in expansion_operators:
+                if exp_op in fnames:
+                    # Single-operator model
+                    idx_op = fnames.index(exp_op)
+                    col = G[:, idx_op]
+                    denom = float(np.dot(col, col))
+                    if denom > 1e-12:
+                        coef = float(np.dot(col, b) / denom)
+                        res = b - coef * col
+                        mse = float(np.mean(res**2))
+                        if mse / var_b < 0.85:
+                            eq_str = f"u_t = {coef:+.4f}*{exp_op}"
+                            h_single = ScientificHypothesis(
+                                id=f"hyp_expand_single_{exp_op}",
+                                equation_str=eq_str,
+                                features=[exp_op],
+                                parameters={exp_op: coef},
+                                complexity=2,
+                                origin=f"expanded_single_{exp_op}_iter{iteration}",
+                                train_mse=mse,
+                                val_mse=mse,
+                                bic=float(N_pts * np.log(mse + 1e-12) + 2 * np.log(N_pts)),
+                            )
+                            self._register_or_update_hypothesis(h_single)
+                            added_count += 1
+
+                    # Two-operator model with diffusion u_xx if present
+                    if "u_xx" in fnames:
+                        idx_diff = fnames.index("u_xx")
+                        G_pair = G[:, [idx_diff, idx_op]]
+                        try:
+                            coefs_pair, residuals, _, _ = np.linalg.lstsq(G_pair, b, rcond=None)
+                            res_pair = b - G_pair @ coefs_pair
+                            mse_pair = float(np.mean(res_pair**2))
+                            if mse_pair / var_b < 0.85:
+                                eq_str = f"u_t = {coefs_pair[0]:+.4f}*u_xx + {coefs_pair[1]:+.4f}*{exp_op}"
+                                h_pair = ScientificHypothesis(
+                                    id=f"hyp_expand_pair_diff_{exp_op}",
+                                    equation_str=eq_str,
+                                    features=["u_xx", exp_op],
+                                    parameters={"u_xx": float(coefs_pair[0]), exp_op: float(coefs_pair[1])},
+                                    complexity=4,
+                                    origin=f"expanded_pair_diff_{exp_op}_iter{iteration}",
+                                    train_mse=mse_pair,
+                                    val_mse=mse_pair,
+                                    bic=float(N_pts * np.log(mse_pair + 1e-12) + 4 * np.log(N_pts)),
+                                )
+                                self._register_or_update_hypothesis(h_pair)
+                                added_count += 1
+                        except Exception:
+                            pass
+
+        return added_count

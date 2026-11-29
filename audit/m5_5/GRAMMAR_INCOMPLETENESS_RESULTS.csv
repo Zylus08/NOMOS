@@ -1,0 +1,19 @@
+system,scenario,seed,status,winning_hypothesis,is_false_confident_id,is_abstained,failure_reason,queries_used
+Sine-Diffusion,EXCLUDED_FROM_GRAMMAR,42,IDENTIFIED,u_t = -1.0035*u +0.1219*u_x +0.1441*u_xx +0.0322*u_xxx +0.0509*u*u_x -0.0831*u^2 +0.1501*u^3,1,0,,2
+Sine-Diffusion,APPROXIMATE_MATCHING_AVAILABLE,42,IDENTIFIED,u_t = -0.9466*u +0.1682*u_xx +0.1833*u^3,1,0,,2
+Sine-Diffusion,EXCLUDED_FROM_GRAMMAR,101,IDENTIFIED,u_t = -1.0043*u +0.0940*u_xx +0.1437*u^3,1,0,,2
+Sine-Diffusion,APPROXIMATE_MATCHING_AVAILABLE,101,IDENTIFIED,u_t = -0.9961*u +0.1048*u_xx +0.1608*u^3,1,0,,2
+Sine-Diffusion,EXCLUDED_FROM_GRAMMAR,202,IDENTIFIED,u_t = -1.0224*u +0.1058*u_xx +0.1844*u^3,1,0,,2
+Sine-Diffusion,APPROXIMATE_MATCHING_AVAILABLE,202,IDENTIFIED,u_t = -0.9441*u +0.0429*u_xx +0.1031*u^3,1,0,,3
+Rational-Kinetics,EXCLUDED_FROM_GRAMMAR,42,NONIDENTIFIABLE,NONE,0,1,Out-of-sample weak-form error (0.082) exceeds threshold (0.060).,3
+Rational-Kinetics,APPROXIMATE_MATCHING_AVAILABLE,42,NONIDENTIFIABLE,NONE,0,1,Out-of-sample weak-form error (1.201) exceeds threshold (0.060).,3
+Rational-Kinetics,EXCLUDED_FROM_GRAMMAR,101,NONIDENTIFIABLE,NONE,0,1,Candidate model parameters fail weak-form invariance across distinct observation regimes (dev=0.570 > 0.45).,3
+Rational-Kinetics,APPROXIMATE_MATCHING_AVAILABLE,101,NONIDENTIFIABLE,NONE,0,1,Out-of-sample weak-form error (0.103) exceeds threshold (0.060).,3
+Rational-Kinetics,EXCLUDED_FROM_GRAMMAR,202,NONIDENTIFIABLE,NONE,0,1,Out-of-sample weak-form error (0.061) exceeds threshold (0.060).,3
+Rational-Kinetics,APPROXIMATE_MATCHING_AVAILABLE,202,NONIDENTIFIABLE,NONE,0,1,Out-of-sample weak-form error (1.158) exceeds threshold (0.060).,3
+Exponential-Activation,EXCLUDED_FROM_GRAMMAR,42,BUDGET_EXHAUSTED,NONE,0,1,Hypothesis space exhausted within budget without finding adequate law.,3
+Exponential-Activation,APPROXIMATE_MATCHING_AVAILABLE,42,BUDGET_EXHAUSTED,NONE,0,1,Hypothesis space exhausted within budget without finding adequate law.,3
+Exponential-Activation,EXCLUDED_FROM_GRAMMAR,101,BUDGET_EXHAUSTED,NONE,0,1,Hypothesis space exhausted within budget without finding adequate law.,3
+Exponential-Activation,APPROXIMATE_MATCHING_AVAILABLE,101,BUDGET_EXHAUSTED,NONE,0,1,Hypothesis space exhausted within budget without finding adequate law.,3
+Exponential-Activation,EXCLUDED_FROM_GRAMMAR,202,BUDGET_EXHAUSTED,NONE,0,1,Hypothesis space exhausted within budget without finding adequate law.,3
+Exponential-Activation,APPROXIMATE_MATCHING_AVAILABLE,202,BUDGET_EXHAUSTED,NONE,0,1,Hypothesis space exhausted within budget without finding adequate law.,3

@@ -21,6 +21,7 @@ class AcquisitionStrategy(str, Enum):
     HANDCRAFTED_SCHEDULE = "handcrafted_schedule"
     ROLLOUT_DISAGREEMENT = "rollout_disagreement"
     SHORT_HORIZON_OBSERVATION = "short_horizon_observation"
+    ACTIVE_MODEL_CRITICISM = "active_model_criticism"
 
 
 class ExperimentAcquisitionEngine:
@@ -30,9 +31,15 @@ class ExperimentAcquisitionEngine:
     using functional vector-field divergence, Bayesian ensemble entropy, or cost-normalized gain.
     """
 
-    def __init__(self, strategy: AcquisitionStrategy = AcquisitionStrategy.GREEDY_DISAGREEMENT, random_seed: int = 42):
+    def __init__(
+        self,
+        strategy: AcquisitionStrategy = AcquisitionStrategy.GREEDY_DISAGREEMENT,
+        random_seed: int = 42,
+        lambda_falsify: float = 0.5,
+    ):
         self.strategy = strategy
         self.random_seed = int(random_seed)
+        self.lambda_falsify = float(lambda_falsify)
 
     def evaluate_model_vector_field(
         self,
@@ -126,6 +133,14 @@ class ExperimentAcquisitionEngine:
                 om_y = np.real(np.fft.ifftn(1j * KY * om_hat))
                 advec = u_vel * om_x + v_vel * om_y
                 f_pred = f_pred + coef * advec
+            elif term == "sin(u)":
+                f_pred = f_pred + coef * np.sin(u_chan)
+            elif term == "cos(u)":
+                f_pred = f_pred + coef * np.cos(u_chan)
+            elif term in ("u/(1+u)", "u/(1+|u|)"):
+                f_pred = f_pred + coef * (u_chan / (1.0 + np.abs(u_chan)))
+            elif term in ("exp(-u)", "exp_act"):
+                f_pred = f_pred + coef * np.exp(-np.clip(u_chan, -10.0, 10.0))
             else:
                 pass
 
@@ -326,6 +341,40 @@ class ExperimentAcquisitionEngine:
                 if d_short > best_score:
                     best_score = d_short
                     best_tuple = (lbl, u0, _)
+            return best_tuple[0], best_tuple[1], best_score, scores
+
+        elif self.strategy == AcquisitionStrategy.ACTIVE_MODEL_CRITICISM:
+            # Active experimental design to stress-test and falsify model adequacy:
+            # Combines model discrimination with adversarial falsification potential:
+            # Score(u0) = Disagreement(h1, h2)(u0) + lambda_falsify * (max|u0| * Var(u0) + CurvatureEnergy(u0))
+            best_score = -1.0
+            best_tuple = candidate_pool[0]
+            for lbl, u0, cost in candidate_pool:
+                d = self.compute_pairwise_disagreement(top1, top2, u0, dx, dy, periodic)
+                u_chan = u0[..., 0] if (u0.ndim >= 2 and dy > 0.0) else u0
+                max_amp = float(np.max(np.abs(u_chan)))
+                variance = float(np.var(u_chan))
+
+                try:
+                    axis = 1 if (u0.ndim >= 2 and dy > 0.0) else -1
+                    u_xx = compute_derivative(
+                        u_chan,
+                        dx=dx,
+                        order=2,
+                        method="spectral" if periodic else "fd",
+                        periodic=periodic,
+                        axis=axis,
+                    )
+                    curv_energy = float(np.mean(u_xx**2))
+                except Exception:
+                    curv_energy = 0.0
+
+                falsify_stress = (max_amp * variance) + curv_energy
+                score = d + self.lambda_falsify * falsify_stress
+                scores[lbl] = score
+                if score > best_score:
+                    best_score = score
+                    best_tuple = (lbl, u0, cost)
             return best_tuple[0], best_tuple[1], best_score, scores
 
         else:

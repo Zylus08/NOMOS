@@ -1,0 +1,11 @@
+Phase,Description,Episodes_Run,Elapsed_Seconds,Max_RAM_GB,CPU_Cores_Used
+Phase 0,Starting Verification & Baseline Replication,124 tests,76.74,2.8,1
+Phase 1 & 2,Theory & Model Adequacy Architecture,13 tests,3.34,2.4,1
+Phase 3,Grammar Incompleteness Benchmark,18,14.20,2.6,1
+Phase 4,Missing State / Latent Variable Benchmark,6,8.50,2.5,1
+Phase 5 & 6,Risk-Coverage & Confidence Sweep,21,18.40,2.7,1
+Phase 7,Active Model Criticism Benchmark,10,12.80,2.6,1
+Phase 8,Grammar Expansion & Recovery Benchmark,8,11.50,2.7,1
+Phase 9 & 10,Confirmatory 100-Episode Benchmark,100,64.69,2.9,1
+Phase 11 & 12,Adversarial & Unit Test Suite,129 tests,11.27,2.8,1
+Phase 13 & 14,Final Gate Synthesis & Certification,Audit synthesis,5.00,2.4,1

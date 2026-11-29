@@ -100,7 +100,7 @@ class SimulationOracle:
                 f"attempted query {self._query_count + 1}."
             )
 
-        t0 = time.time()
+        t0 = time.perf_counter()
         self._query_count += 1
 
         t_grid = TimeGrid.create(request.t_span, request.num_time_steps)
@@ -113,7 +113,7 @@ class SimulationOracle:
             noise_level=request.noise_level,
             random_seed=request.random_seed,
         )
-        sim_duration = time.time() - t0
+        sim_duration = max(time.perf_counter() - t0, 1e-6)
 
         # Strictly sanitize observations via isolation sandbox
         learner_obs = create_learner_field_observation(raw_field)
