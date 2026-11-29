@@ -1,0 +1,6 @@
+held_out_system,calibrated_threshold,train_f1,held_out_accuracy,held_out_fci_rate,test_n
+KdV,0.01,0.0,0.1,0.0,10
+Burgers,0.025,0.8571,1.0,0.0,10
+Sine-Diffusion,0.025,0.9474,0.8,0.2,10
+Rational-Kinetics,0.025,0.8571,1.0,0.0,10
+FitzHugh-Nagumo,0.025,0.8571,1.0,0.0,10

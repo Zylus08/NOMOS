@@ -1,0 +1,5 @@
+scenario,ground_truth_category,predicted_status,action,weak_form_rel_err,spatial_autocorr,temporal_autocorr,condition_number,correctly_diagnosed
+Representable Physics (Burgers),REPRESENTABLE_VALID,MODEL_ADEQUATE,IDENTIFY,0.002493,0.993041,0.963402,6.08,True
+Missing Latent State (FitzHugh-Nagumo),MISSING_STATE,MISSING_STATE_SUSPECTED,ABSTAIN_INSUFFICIENT_EVIDENCE,10.707897,0.871219,0.872377,218.24,True
+Omitted Operator (Rational-Kinetics under Poly Grammar),OMITTED_OPERATOR,MODEL_INADEQUATE,ABSTAIN_INSUFFICIENT_EVIDENCE,0.038096,-0.199921,0.046748,2.99,True
+Unexcited Trajectory (Flat Field),UNEXCITED_DATA,INSUFFICIENT_EXCITATION,REQUEST_MORE_DATA,,,,,True

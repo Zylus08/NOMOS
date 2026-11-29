@@ -1,0 +1,11 @@
+seed,m54_identified,m54_fci,m54_equation,m55_identified,m55_fci,m55_equation,rep_identified,rep_tier1_recovery,rep_equation
+11,True,True,u_t = -0.3498*u_xx +0.7860*u +0.1529*u^2 -1.4050*u^3 +0.2415*u*u_x,False,False,ABSTAIN,False,False,ABSTAIN
+22,False,False,ABSTAIN,False,False,ABSTAIN,False,False,ABSTAIN
+33,False,False,ABSTAIN,False,False,ABSTAIN,False,False,ABSTAIN
+44,False,False,ABSTAIN,False,False,ABSTAIN,False,False,ABSTAIN
+55,False,False,ABSTAIN,False,False,ABSTAIN,False,False,ABSTAIN
+66,False,False,ABSTAIN,False,False,ABSTAIN,False,False,ABSTAIN
+77,False,False,ABSTAIN,False,False,ABSTAIN,False,False,ABSTAIN
+88,False,False,ABSTAIN,False,False,ABSTAIN,False,False,ABSTAIN
+99,False,False,ABSTAIN,False,False,ABSTAIN,False,False,ABSTAIN
+110,True,True,u_t = -0.4109*u_xx +1.1931*u -2.4672*u^3 -0.5358*u*u_x,False,False,ABSTAIN,False,False,ABSTAIN

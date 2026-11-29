@@ -1,0 +1,5 @@
+query_stage,queries_used,bic_only_fci_rate,adequacy_fci_rate,active_criticism_fci_rate,alpha_spent_cumulative
+Query 1 (Initial Calm Observation),1,0.833,0.467,0.467,0.467
+Query 2 (First Active Perturbation),2,0.767,0.333,0.233,0.233
+Query 3 (High-Curvature Stress),3,0.667,0.333,0.1,0.1
+Query 4 (Max Budget / Falsification Horizon),4,0.667,0.333,0.0,0.0
