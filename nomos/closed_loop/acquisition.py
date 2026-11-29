@@ -19,6 +19,8 @@ class AcquisitionStrategy(str, Enum):
     UNCERTAINTY_AWARE = "uncertainty_aware"
     MODEL_DISCRIMINATION = "model_discrimination"
     HANDCRAFTED_SCHEDULE = "handcrafted_schedule"
+    ROLLOUT_DISAGREEMENT = "rollout_disagreement"
+    SHORT_HORIZON_OBSERVATION = "short_horizon_observation"
 
 
 class ExperimentAcquisitionEngine:
@@ -299,5 +301,88 @@ class ExperimentAcquisitionEngine:
                 scores[lbl] = gradient_energy(u0)
             return chosen_lbl, chosen_u0, scores[chosen_lbl], scores
 
+        elif self.strategy == AcquisitionStrategy.ROLLOUT_DISAGREEMENT:
+            # Finite-horizon forward model rollout disagreement (5 RK2/Euler steps)
+            dt = 0.005
+            n_steps = 5
+            best_score = -1.0
+            best_tuple = candidate_pool[0]
+            for lbl, u0, _ in candidate_pool:
+                d_roll = self._compute_rollout_disagreement(top1, top2, u0, dx, dy, periodic, dt=dt, n_steps=n_steps)
+                scores[lbl] = d_roll
+                if d_roll > best_score:
+                    best_score = d_roll
+                    best_tuple = (lbl, u0, _)
+            return best_tuple[0], best_tuple[1], best_score, scores
+
+        elif self.strategy == AcquisitionStrategy.SHORT_HORIZON_OBSERVATION:
+            # Short-horizon 1-step RK2 observation-space disagreement
+            dt = 0.02
+            best_score = -1.0
+            best_tuple = candidate_pool[0]
+            for lbl, u0, _ in candidate_pool:
+                d_short = self._compute_rollout_disagreement(top1, top2, u0, dx, dy, periodic, dt=dt, n_steps=1)
+                scores[lbl] = d_short
+                if d_short > best_score:
+                    best_score = d_short
+                    best_tuple = (lbl, u0, _)
+            return best_tuple[0], best_tuple[1], best_score, scores
+
         else:
             raise ValueError(f"Unsupported acquisition strategy: {self.strategy}")
+
+    def _compute_rollout_disagreement(
+        self,
+        h1: ScientificHypothesis,
+        h2: ScientificHypothesis,
+        u0: np.ndarray,
+        dx: float,
+        dy: float = 0.0,
+        periodic: bool = True,
+        dt: float = 0.005,
+        n_steps: int = 5,
+    ) -> float:
+        """
+        Integrate two candidate PDEs forward over a short horizon and measure L2 trajectory divergence.
+        Clamps unstable rollouts to a finite ceiling to prevent NaN/Inf contamination.
+        """
+        u1 = np.array(u0, dtype=np.float64, copy=True)
+        u2 = np.array(u0, dtype=np.float64, copy=True)
+        is_multichannel = (u0.ndim == 3 and dy > 0.0)
+        u0_norm = float(np.sqrt(np.mean(u0**2))) + 1e-8
+        div_accum = 0.0
+
+        for _ in range(n_steps):
+            f1 = self.evaluate_model_vector_field(h1, u1, dx, dy, periodic)
+            f2 = self.evaluate_model_vector_field(h2, u2, dx, dy, periodic)
+
+            # Update channel 0 (or scalar field)
+            if is_multichannel:
+                u1_mid = u1.copy()
+                u1_mid[..., 0] = u1[..., 0] + 0.5 * dt * f1
+                f1_mid = self.evaluate_model_vector_field(h1, u1_mid, dx, dy, periodic)
+                u1[..., 0] = u1[..., 0] + dt * f1_mid
+
+                u2_mid = u2.copy()
+                u2_mid[..., 0] = u2[..., 0] + 0.5 * dt * f2
+                f2_mid = self.evaluate_model_vector_field(h2, u2_mid, dx, dy, periodic)
+                u2[..., 0] = u2[..., 0] + dt * f2_mid
+
+                step_diff = u1[..., 0] - u2[..., 0]
+            else:
+                u1_mid = u1 + 0.5 * dt * f1
+                f1_mid = self.evaluate_model_vector_field(h1, u1_mid, dx, dy, periodic)
+                u1 = u1 + dt * f1_mid
+
+                u2_mid = u2 + 0.5 * dt * f2
+                f2_mid = self.evaluate_model_vector_field(h2, u2_mid, dx, dy, periodic)
+                u2 = u2 + dt * f2_mid
+
+                step_diff = u1 - u2
+
+            if not (np.all(np.isfinite(step_diff))) or np.max(np.abs(step_diff)) > 50.0 * u0_norm:
+                div_accum += 100.0 * (u0_norm**2)
+                break
+            div_accum += float(np.mean(step_diff**2))
+
+        return div_accum / max(1, n_steps)

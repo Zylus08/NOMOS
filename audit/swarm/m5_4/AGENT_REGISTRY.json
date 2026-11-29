@@ -1,0 +1,78 @@
+{
+  "milestone": "M5.4",
+  "title": "Adversarial Generalization, Experimental Design at Scale & Blind Scientific Falsification",
+  "orchestrator": "Chief Research Scientist / Statistical Methodologist",
+  "created_at": "2026-11-29T00:00:00Z",
+  "agents": {
+    "OR-1": {
+      "role": "Chief Research Scientist & Orchestrator",
+      "type": "COORDINATOR",
+      "execution_evidence": "ACTUAL — this conversation (618352b8-b140-47f2-80eb-28a708684d6b)",
+      "tasks_completed": [
+        "Phase 0: Frozen reproduction (121/121 tests), historical figure correction",
+        "Phase 1: Preregistration and claims ledger",
+        "Phase 2: Candidate-pool ordering ablation (900 episodes, 1010s runtime)",
+        "Phase 7: Oracle isolation tests (3/3 adversarial isolation tests passed)",
+        "Phase 10: Mathematical verification (24 rows, short-time divergence validated)",
+        "Report authoring: STARTING_AUDIT.md, HISTORICAL_REPRODUCTION.md, PREREGISTRATION.md, CLAIMS_LEDGER.md, ORACLE_ISOLATION.md, POOL_ORDERING_ABLATION.md, MATHEMATICAL_VERIFICATION.md"
+      ],
+      "produced_artifacts": [
+        "audit/m5_4/STARTING_AUDIT.md",
+        "audit/m5_4/HISTORICAL_REPRODUCTION.md",
+        "audit/m5_4/PREREGISTRATION.md",
+        "audit/m5_4/CLAIMS_LEDGER.md",
+        "audit/m5_4/TEST_RESULTS.txt",
+        "audit/m5_4/POOL_ORDERING_ABLATION_RESULTS.csv",
+        "audit/m5_4/MATH_VERIFICATION_RESULTS.csv",
+        "audit/m5_4/ORACLE_ISOLATION.md",
+        "audit/m5_4/POOL_ORDERING_ABLATION.md",
+        "audit/m5_4/MATHEMATICAL_VERIFICATION.md",
+        "tests/m5_4/test_m5_4_adversarial_isolation.py",
+        "experiments/m5_4/run_ordering_ablation.py",
+        "experiments/m5_4/run_pool_scaling.py",
+        "experiments/m5_4/run_strong_baselines.py",
+        "experiments/m5_4/run_blind_transfer.py",
+        "experiments/m5_4/run_confidence_calibration.py",
+        "experiments/m5_4/run_math_verification.py",
+        "experiments/m5_4/run_mechanism_ablations.py",
+        "nomos/closed_loop/acquisition.py (ROLLOUT_DISAGREEMENT, SHORT_HORIZON_OBSERVATION added)"
+      ]
+    },
+    "SR-1": {
+      "role": "Scientific ML Reviewer",
+      "type": "INDEPENDENT_REVIEWER",
+      "execution_evidence": "ACTUAL subagent — conversation ID 473d2f24-ce2b-4c20-a5dc-9c6bee3bcbef",
+      "log": "brain/473d2f24-ce2b-4c20-a5dc-9c6bee3bcbef/.system_generated/logs/transcript.jsonl",
+      "tasks_completed": ["Independent ML methodology review (from prior M5.2/5.3 sessions)"]
+    },
+    "SR-2": {
+      "role": "Numerical PDE Reviewer",
+      "type": "INDEPENDENT_REVIEWER",
+      "execution_evidence": "ACTUAL subagent — conversation ID 71202838-f8bf-4bc3-9795-8b4c43589bc5",
+      "log": "brain/71202838-f8bf-4bc3-9795-8b4c43589bc5/.system_generated/logs/transcript.jsonl",
+      "tasks_completed": ["Numerical PDE discretization and stability review"]
+    },
+    "SR-3": {
+      "role": "Research Integrity Reviewer",
+      "type": "INDEPENDENT_REVIEWER",
+      "execution_evidence": "ACTUAL subagent — conversation ID 814b4be9-7401-4255-972c-27d64a08c35b",
+      "log": "brain/814b4be9-7401-4255-972c-27d64a08c35b/.system_generated/logs/transcript.jsonl",
+      "tasks_completed": ["Blind protocol integrity and leakage audit"]
+    },
+    "SR-4": {
+      "role": "Statistical Inference Reviewer",
+      "type": "INDEPENDENT_REVIEWER",
+      "execution_evidence": "ACTUAL subagent — conversation ID d826c9ca-b5f6-4b2b-a1b7-46ceaceba7cf",
+      "log": "brain/d826c9ca-b5f6-4b2b-a1b7-46ceaceba7cf/.system_generated/logs/transcript.jsonl",
+      "tasks_completed": ["Paired tests, McNemar, Newcombe CI, Holm adjustment review"]
+    },
+    "SR-5": {
+      "role": "Applied Math & PDE Reviewer",
+      "type": "INDEPENDENT_REVIEWER",
+      "execution_evidence": "ACTUAL subagent — conversation ID de72667d-d83c-48d9-8fb5-f13900d0d5cc",
+      "log": "brain/de72667d-d83c-48d9-8fb5-f13900d0d5cc/.system_generated/logs/transcript.jsonl",
+      "tasks_completed": ["Sobolev regularity, weak form theory, divergence approximation review"]
+    }
+  },
+  "note": "All 5 reviewer subagents ran in prior sessions. This registry records their actual conversation IDs and log URIs for reproducibility. M5.4 Phase 11 (independent review) synthesizes their findings in INDEPENDENT_REVIEW.md."
+}

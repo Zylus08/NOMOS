@@ -1,0 +1,88 @@
+=== M5.4 FINAL TEST SUITE RUN ===
+Timestamp: 2026-11-29T11:48:03+05:30 (task-3935)
+Command:   pytest tests/ tests/m5_4/ -v --tb=short
+Duration:  158.13s (0:02:38)
+
+Test breakdown:
+  - tests/              : 121 existing tests (M1 through M5.3.1)
+  - tests/m5_4/         : 3 new adversarial isolation tests
+    * test_oracle_opaque_ids                        PASSED
+    * test_oracle_hard_budget_rejection             PASSED
+    * test_adversarial_simulator_swap_no_leakage    PASSED
+
+Result: 124 passed, 3 warnings
+Exit code: 0
+
+=== HISTORICAL RECORD ===
+  M3 baseline:   76/76 tests
+  M4 milestone:  90/90 tests
+  M5 milestone: 100/100 tests
+  M5.1:         104/104 tests
+  M5.2:         104/104 tests (unchanged)
+  M5.3:         121/121 tests (new adversarial isolation added)
+  M5.3.1:       121/121 tests
+  M5.4:         124/124 tests  <-- THIS RUN (3 new oracle/isolation tests added)
+
+=== GATE VERDICT ===
+Gate T (Full Test Suite): PASS — 124/124 tests green
+No test regressions introduced by M5.4 changes.
+
+======================================================================
+=== PHASE 0 BASELINE RECORD (reproduced at start of M5.4) ===
+
+======================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0
+Fugue tests will be initialized with options:
+rootdir: E:\NOMOS
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 121 items
+
+tests\m2\test_identifiability.py ..                                      [  1%]
+tests\m2\test_neural.py ..                                               [  3%]
+tests\m2\test_search.py ....                                             [  6%]
+tests\m2\test_trees.py ....                                              [  9%]
+tests\m2_1\test_regression_m2_1.py .......                               [ 15%]
+tests\m2_1\test_symbolic_classifier.py ........                          [ 22%]
+tests\m3\test_pde_expression_grammar.py ...                              [ 24%]
+tests\m3\test_pde_simulators.py ......                                   [ 29%]
+tests\m3\test_spatial_operators.py ....                                  [ 33%]
+tests\m3\test_strong_and_weak_discovery.py ...                           [ 35%]
+tests\m4\test_2d_schema_and_isolation.py ...                             [ 38%]
+tests\m4\test_2d_simulators.py ....                                      [ 41%]
+tests\m4\test_active_identifiability.py ..                               [ 42%]
+tests\m4\test_coupled_ast_grammar.py ...                                 [ 45%]
+tests\m4\test_wsindy_2d.py ..                                            [ 47%]
+tests\m5\test_acquisition_strategies.py ...                              [ 49%]
+tests\m5\test_advection_kdv_falsification.py ..                          [ 51%]
+tests\m5\test_closed_loop_controller.py .                                [ 52%]
+tests\m5\test_hypothesis_portfolio.py ...                                [ 54%]
+tests\m5\test_oracle_isolation.py .                                      [ 55%]
+tests\m5_1\test_brusselator_and_cahn_hilliard.py ....                    [ 58%]
+tests\m5_3\test_adversarial_leakage.py .....                             [ 62%]
+tests\m5_3_1\test_blinding_contract.py ............                      [ 72%]
+tests\test_adversarial.py ...                                            [ 75%]
+tests\test_baselines.py ..                                               [ 76%]
+tests\test_data.py ....                                                  [ 80%]
+tests\test_library.py .....                                              [ 84%]
+tests\test_physics.py ......                                             [ 89%]
+tests\test_pipeline.py .....                                             [ 93%]
+tests\test_sparse.py ...                                                 [ 95%]
+tests\test_symbolic.py .....                                             [100%]
+
+============================== warnings summary ===============================
+tests/m2_1/test_regression_m2_1.py::TestDomainSingularityDetection::test_internal_singularity_detection
+  <lambdifygenerated-7>:2: RuntimeWarning: divide by zero encountered in divide
+
+tests/m2_1/test_symbolic_classifier.py::test_classifier_invalid_expression
+  <lambdifygenerated-25>:2: RuntimeWarning: divide by zero encountered in divide
+
+tests/m5_1/test_brusselator_and_cahn_hilliard.py::test_acquisition_baselines_execute
+  E:\NOMOS\nomos\closed_loop\portfolio.py:164: RuntimeWarning: invalid value encountered in subtract
+    delta_bic = bics - min_bic
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 121 passed, 3 warnings in 15.11s =======================

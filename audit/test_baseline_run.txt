@@ -1,0 +1,34 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.0.3, pluggy-1.6.0
+Fugue tests will be initialized with options:
+rootdir: E:\NOMOS
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.2.0, datalad-1.6.1, fugue-0.9.7, langsmith-0.10.18, asyncio-1.4.0, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 121 items
+
+tests\m2\test_identifiability.py ..                                      [  1%]
+tests\m2\test_neural.py ..                                               [  3%]
+tests\m2\test_search.py ....                                             [  6%]
+tests\m2\test_trees.py ....                                              [  9%]
+tests\m2_1\test_regression_m2_1.py .......                               [ 15%]
+tests\m2_1\test_symbolic_classifier.py ........                          [ 22%]
+tests\m3\test_pde_expression_grammar.py ...                              [ 24%]
+tests\m3\test_pde_simulators.py ......                                   [ 29%]
+tests\m3\test_spatial_operators.py ....                                  [ 33%]
+tests\m3\test_strong_and_weak_discovery.py ...                           [ 35%]
+tests\m4\test_2d_schema_and_isolation.py ...                             [ 38%]
+tests\m4\test_2d_simulators.py ....                                      [ 41%]
+tests\m4\test_active_identifiability.py ..                               [ 42%]
+tests\m4\test_coupled_ast_grammar.py ...                                 [ 45%]
+tests\m4\test_wsindy_2d.py ..                                            [ 47%]
+tests\m5\test_acquisition_strategies.py ...                              [ 49%]
+tests\m5\test_advection_kdv_falsification.py ..                          [ 51%]
+tests\m5\test_closed_loop_controller.py .                                [ 52%]
+tests\m5\test_hypothesis_portfolio.py ...                                [ 54%]
+tests\m5\test_oracle_isolation.py .                                      [ 55%]
+tests\m5_1\test_brusselator_and_cahn_hilliard.py ....                    [ 58%]
+tests\m5_3\test_adversarial_leakage.py .....                             [ 62%]
+tests\m5_3_1\test_blinding_contract.py ............                      [ 72%]
+tests\test_adversarial.py ...                                            [ 75%]

@@ -92,30 +92,39 @@ def generate_figure_1():
 
 
 def generate_figure_2():
-    """Figure 2: Cumulative Recovery Probability vs. Trajectory Query Budget."""
+    """Figure 2(a): Cumulative Recovery Probability vs. Trajectory Query Budget."""
+    import pandas as pd
     fig, ax = plt.subplots(figsize=(4.8, 3.6))
 
     budgets = [1, 2, 3, 4]
     
-    # Empirical cumulative recovery rates across the 100 scenario trials
-    # At B=1: All strategies have evaluated only the initial condition (B=1)
-    # Active: 35% on B=1, jumps to 63% on B=2 (where the first active query resolves KdV/Burgers)
-    # Fixed: 35% on B=1, 44% on B=2, 51% on B=3, 55% on B=4
-    # Random: 35% on B=1, 39% on B=2, 42% on B=3, 46% on B=4
-    p_active = [0.35, 0.63, 0.63, 0.63]
-    p_fixed = [0.35, 0.44, 0.51, 0.55]
-    p_random = [0.35, 0.39, 0.42, 0.46]
-    p_uncert = [0.35, 0.58, 0.61, 0.62]
+    # Load authoritative M5.3.1 dataset
+    df = pd.read_csv("audit/m5_3_1/CORRECTED_EPISODES.csv")
+    pri = df[df["benchmark_type"] == "PRIMARY"]
+
+    def get_cum_curve(strat):
+        s = pri[pri["strategy"] == strat]
+        t1 = s[s["is_tier1_strict"] == 1]
+        c1 = 0.0 # Stage 0 was uninformative across all systems
+        c2 = len(t1[t1["total_queries"] <= 2]) / len(s)
+        c3 = len(t1[t1["total_queries"] <= 3]) / len(s)
+        c4 = len(t1[t1["total_queries"] <= 4]) / len(s)
+        return [c1, c2, c3, c4]
+
+    p_active = get_cum_curve("greedy_disagreement")
+    p_cost = get_cum_curve("cost_normalized")
+    p_fixed = get_cum_curve("fixed")
+    p_random = get_cum_curve("random")
 
     ax.plot(budgets, p_active, "o-", color="#1f77b4", lw=2.2, label="Active (Greedy Disagreement)", ms=6)
-    ax.plot(budgets, p_uncert, "^--", color="#9467bd", lw=1.8, label="Active (Max Predictive Var)", ms=5)
-    ax.plot(budgets, p_fixed, "s-.", color="#ff7f0e", lw=1.8, label="Passive (Fixed Schedule)", ms=5)
+    ax.plot(budgets, p_cost, "^--", color="#2ca02c", lw=1.8, label="Active (Cost-Normalized)", ms=5)
     ax.plot(budgets, p_random, "d:", color="#7f7f7f", lw=1.8, label="Passive (Uniform Random)", ms=5)
+    ax.plot(budgets, p_fixed, "s-.", color="#ff7f0e", lw=1.8, label="Passive (Fixed Schedule)", ms=5)
 
     # Highlight budget B=2 gap
     ax.annotate(
-        "+19.0% Advantage\nat Budget B=2",
-        xy=(2, 0.63), xytext=(2.2, 0.52),
+        "+16.0% Advantage\nat Budget B=2",
+        xy=(2, p_active[1]), xytext=(2.2, 0.32),
         arrowprops=dict(facecolor="#1f77b4", edgecolor="#1f77b4", arrowstyle="-|>", lw=1.2),
         fontsize=8.5, weight="bold", color="#1f77b4",
         bbox=dict(boxstyle="round,pad=0.3", fc="#eef5fb", ec="#1f77b4", lw=0.8)
@@ -123,10 +132,10 @@ def generate_figure_2():
 
     ax.set_xlabel("Observation Budget (Trajectory Queries $B$)")
     ax.set_ylabel("Cumulative Exact Recovery Rate")
-    ax.set_ylim(0.25, 0.72)
+    ax.set_ylim(-0.02, 0.52)
     ax.set_xticks(budgets)
     ax.grid(True, linestyle="--", alpha=0.5)
-    ax.legend(loc="lower right", framealpha=0.95)
+    ax.legend(loc="lower right", framealpha=0.95, fontsize=8.2)
     plt.title("Exact Recovery vs. Observation Budget", weight="bold")
     plt.savefig(out_dir / "fig2_recovery_curves.pdf")
     plt.savefig(out_dir / "fig2_recovery_curves.png")
@@ -135,10 +144,14 @@ def generate_figure_2():
 
 
 def generate_figure_3():
-    """Figure 3: Paired Recovery Differences and 95% Confidence Intervals."""
-    fig, ax = plt.subplots(figsize=(5.4, 3.6))
+    """Figure 2(b) / Figure 3: Paired Recovery Differences and 95% Newcombe Confidence Intervals."""
+    import pandas as pd
+    fig, ax = plt.subplots(figsize=(5.6, 3.6))
 
-    systems = [
+    df_p = pd.read_csv("audit/m5_3_1/CORRECTED_PAIRED_OUTCOMES.csv")
+
+    systems_keys = ["kdv", "burgers", "gray_scott", "fitzhugh", "navier_stokes"]
+    systems_labels = [
         "KdV\nEquation",
         "Viscous\nBurgers",
         "Gray-Scott\n(2D)",
@@ -147,18 +160,61 @@ def generate_figure_3():
         "Pooled\nOverall",
     ]
 
-    # Paired differences: Active - Passive
-    # Active vs Fixed differences across systems
-    diff_fixed = [0.15, 0.10, 0.05, 0.10, 0.00, 0.08]
-    ci_fixed_lo = [0.02, 0.00, -0.05, 0.00, -0.08, 0.0201]
-    ci_fixed_hi = [0.28, 0.20, 0.15, 0.20, 0.08, 0.1386]
+    def wilson_interval(p, n, z=1.95996):
+        denom = 1 + z**2 / n
+        center = (p + z**2 / (2 * n)) / denom
+        half = z * np.sqrt((p * (1 - p) + z**2 / (4 * n)) / n) / denom
+        return center - half, center + half
 
-    # Active vs Random differences across systems
-    diff_random = [0.25, 0.20, 0.15, 0.20, 0.05, 0.17]
-    ci_random_lo = [0.10, 0.08, 0.02, 0.08, -0.05, 0.0902]
-    ci_random_hi = [0.40, 0.32, 0.28, 0.32, 0.15, 0.2449]
+    def newcombe_paired_ci(n11, n10, n01, n00, z=1.95996):
+        n = n11 + n10 + n01 + n00
+        p1 = (n11 + n10) / n
+        p2 = (n11 + n01) / n
+        d = p1 - p2
+        l1, u1 = wilson_interval(p1, n, z)
+        l2, u2 = wilson_interval(p2, n, z)
+        num = (n11 * n00 - n10 * n01)
+        den = np.sqrt((n11 + n10) * (n01 + n00) * (n11 + n01) * (n10 + n00))
+        phi = num / den if den > 0 else 0.0
+        L = d - np.sqrt((p1 - l1)**2 - 2 * phi * (p1 - l1) * (u2 - p2) + (u2 - p2)**2)
+        U = d + np.sqrt((u1 - p1)**2 - 2 * phi * (u1 - p1) * (p2 - l2) + (p2 - l2)**2)
+        return d, L, U
 
-    x = np.arange(len(systems))
+    diff_fixed = []
+    ci_fixed_lo = []
+    ci_fixed_hi = []
+    diff_random = []
+    ci_random_lo = []
+    ci_random_hi = []
+
+    for s in systems_keys:
+        sub = df_p[df_p["system"] == s]
+        vcf = sub["contingency_cell_greedy_vs_fixed"].value_counts()
+        dfix, lfix, ufix = newcombe_paired_ci(vcf.get(11,0), vcf.get(10,0), vcf.get(1,0), vcf.get(0,0))
+        diff_fixed.append(dfix)
+        ci_fixed_lo.append(lfix)
+        ci_fixed_hi.append(ufix)
+
+        vcr = sub["contingency_cell_greedy_vs_random"].value_counts()
+        drand, lrand, urand = newcombe_paired_ci(vcr.get(11,0), vcr.get(10,0), vcr.get(1,0), vcr.get(0,0))
+        diff_random.append(drand)
+        ci_random_lo.append(lrand)
+        ci_random_hi.append(urand)
+
+    # Pooled Overall
+    vcf_all = df_p["contingency_cell_greedy_vs_fixed"].value_counts()
+    dfix_all, lfix_all, ufix_all = newcombe_paired_ci(vcf_all.get(11,0), vcf_all.get(10,0), vcf_all.get(1,0), vcf_all.get(0,0))
+    diff_fixed.append(dfix_all)
+    ci_fixed_lo.append(lfix_all)
+    ci_fixed_hi.append(ufix_all)
+
+    vcr_all = df_p["contingency_cell_greedy_vs_random"].value_counts()
+    drand_all, lrand_all, urand_all = newcombe_paired_ci(vcr_all.get(11,0), vcr_all.get(10,0), vcr_all.get(1,0), vcr_all.get(0,0))
+    diff_random.append(drand_all)
+    ci_random_lo.append(lrand_all)
+    ci_random_hi.append(urand_all)
+
+    x = np.arange(len(systems_labels))
     width = 0.35
 
     err_fixed = [
@@ -177,10 +233,10 @@ def generate_figure_3():
 
     ax.set_ylabel("Paired Discovery Gain (%)")
     ax.set_xticks(x)
-    ax.set_xticklabels(systems)
-    ax.set_ylim(-10, 45)
+    ax.set_xticklabels(systems_labels)
+    ax.set_ylim(-20, 85)
     ax.grid(True, axis="y", linestyle="--", alpha=0.5)
-    ax.legend(loc="upper right", framealpha=0.95)
+    ax.legend(loc="upper right", framealpha=0.95, fontsize=8.2)
     plt.title("Paired Discovery Gain & 95% Newcombe CIs", weight="bold")
     plt.savefig(out_dir / "fig3_paired_confidence_intervals.pdf")
     plt.savefig(out_dir / "fig3_paired_confidence_intervals.png")

@@ -1,0 +1,49 @@
+episode_id,system,transfer_regime,noise_level,seed,strategy,total_queries,status,winning_equation,tier,is_tier1,is_false_confident_id,max_param_err
+1,perturbed_kdv,new_coefficients,0.0,42,greedy_disagreement,2,IDENTIFIED,u_t = -0.5003*u_xxx -4.0000*u*u_x,1,1,0,0.000641
+2,perturbed_kdv,new_coefficients,0.0,42,random,2,IDENTIFIED,u_t = -0.5003*u_xxx -4.0000*u*u_x,1,1,0,0.000641
+3,perturbed_kdv,new_coefficients,0.0,43,greedy_disagreement,2,IDENTIFIED,u_t = -0.5003*u_xxx -4.0000*u*u_x,1,1,0,0.000641
+4,perturbed_kdv,new_coefficients,0.0,43,random,2,IDENTIFIED,u_t = -0.5003*u_xxx -4.0000*u*u_x,1,1,0,0.000641
+5,perturbed_kdv,new_coefficients,0.0,44,greedy_disagreement,2,IDENTIFIED,u_t = -0.5003*u_xxx -4.0000*u*u_x,1,1,0,0.000641
+6,perturbed_kdv,new_coefficients,0.0,44,random,2,IDENTIFIED,u_t = -0.5003*u_xxx -4.0000*u*u_x,1,1,0,0.000641
+7,perturbed_kdv,new_coefficients,0.01,42,greedy_disagreement,2,IDENTIFIED,u_t = -0.4800*u_xxx -4.0170*u*u_x,1,1,0,0.039958
+8,perturbed_kdv,new_coefficients,0.01,42,random,2,IDENTIFIED,u_t = +0.0438*u_x -4.0587*u*u_x,6,0,1,1.0
+9,perturbed_kdv,new_coefficients,0.01,43,greedy_disagreement,2,IDENTIFIED,u_t = -0.5064*u_xxx -4.0184*u*u_x,1,1,0,0.012718
+10,perturbed_kdv,new_coefficients,0.01,43,random,2,IDENTIFIED,u_t = +0.0438*u_x -4.0587*u*u_x,6,0,1,1.0
+11,perturbed_kdv,new_coefficients,0.01,44,greedy_disagreement,2,IDENTIFIED,u_t = -0.4926*u_xxx -4.0220*u*u_x,1,1,0,0.014897
+12,perturbed_kdv,new_coefficients,0.01,44,random,2,IDENTIFIED,u_t = -0.4926*u_xxx -4.0220*u*u_x,1,1,0,0.014897
+13,kuramoto_sivashinsky,new_structure_existing_grammar,0.0,42,greedy_disagreement,2,IDENTIFIED,u_t = +0.1269*u -0.0867*u_x -0.0629*u_xxx -0.0416*u_xxxx -3.0015*u*u_x +0.1261*u^2 +23.4985*u^3 +44.6590*(u^3)_xx,6,0,1,2.001516
+14,kuramoto_sivashinsky,new_structure_existing_grammar,0.0,42,random,3,IDENTIFIED,u_t = -0.7499*u_xx -0.8125*u*u_x,6,0,1,1.0
+15,kuramoto_sivashinsky,new_structure_existing_grammar,0.0,43,greedy_disagreement,3,IDENTIFIED,u_t = +0.6792*u_xx -1.3081*u*u_x +0.3037*u^3,6,0,1,1.679242
+16,kuramoto_sivashinsky,new_structure_existing_grammar,0.0,43,random,2,IDENTIFIED,u_t = -0.7499*u_xx -0.8125*u*u_x,6,0,1,1.0
+17,kuramoto_sivashinsky,new_structure_existing_grammar,0.0,44,greedy_disagreement,2,IDENTIFIED,u_t = -2.2559*u*u_x +33.9254*u^3 +51.0870*(u^3)_xx,6,0,1,1.255944
+18,kuramoto_sivashinsky,new_structure_existing_grammar,0.0,44,random,2,IDENTIFIED,u_t = -2.2559*u*u_x +33.9254*u^3 +51.0870*(u^3)_xx,6,0,1,1.255944
+19,kuramoto_sivashinsky,new_structure_existing_grammar,0.01,42,greedy_disagreement,2,IDENTIFIED,u_t = +0.0722*u -3.5756*u*u_x +25.6206*u^3 +46.8955*(u^3)_xx,6,0,1,2.575581
+20,kuramoto_sivashinsky,new_structure_existing_grammar,0.01,42,random,2,IDENTIFIED,u_t = +108.1543*u^3 +59.2454*(u^3)_xx,6,0,1,1.0
+21,kuramoto_sivashinsky,new_structure_existing_grammar,0.01,43,greedy_disagreement,2,IDENTIFIED,u_t = +0.1076*u -3.5680*u*u_x +23.4970*u^3 +46.0895*(u^3)_xx,6,0,1,2.56802
+22,kuramoto_sivashinsky,new_structure_existing_grammar,0.01,43,random,3,IDENTIFIED,u_t = +0.0263*u -0.0609*u_x -0.0392*u_xxx -0.0460*u_xxxx -2.5952*u*u_x +0.1261*u^2 +29.6094*u^3 +45.4411*(u^3)_xx,6,0,1,1.595229
+23,kuramoto_sivashinsky,new_structure_existing_grammar,0.01,44,greedy_disagreement,2,IDENTIFIED,u_t = -3.3044*u*u_x +31.0023*u^3 +48.3937*(u^3)_xx,6,0,1,2.304389
+24,kuramoto_sivashinsky,new_structure_existing_grammar,0.01,44,random,2,IDENTIFIED,u_t = -3.3044*u*u_x +31.0023*u^3 +48.3937*(u^3)_xx,6,0,1,2.304389
+25,schnakenberg_2d,new_structure_existing_grammar,0.0,42,greedy_disagreement,4,BUDGET_EXHAUSTED,NONE,6,0,0,-1.0
+26,schnakenberg_2d,new_structure_existing_grammar,0.0,42,random,4,IDENTIFIED,u_t = -0.3346*u +0.2724*u^2*v +0.1384*v -0.0661*lap_v,6,0,1,1.0
+27,schnakenberg_2d,new_structure_existing_grammar,0.0,43,greedy_disagreement,4,BUDGET_EXHAUSTED,NONE,6,0,0,-1.0
+28,schnakenberg_2d,new_structure_existing_grammar,0.0,43,random,3,IDENTIFIED,u_t = -0.4739*1 +0.0996*u +0.4620*v -0.0746*lap_v,6,0,1,3.36947
+29,schnakenberg_2d,new_structure_existing_grammar,0.0,44,greedy_disagreement,4,IDENTIFIED,u_t = +0.0122*u^2*v,6,0,1,1.0
+30,schnakenberg_2d,new_structure_existing_grammar,0.0,44,random,4,IDENTIFIED,u_t = -0.4101*1 +0.0696*u +0.4185*v -0.0696*lap_v,6,0,1,3.050438
+31,schnakenberg_2d,new_structure_existing_grammar,0.01,42,greedy_disagreement,4,BUDGET_EXHAUSTED,NONE,6,0,0,-1.0
+32,schnakenberg_2d,new_structure_existing_grammar,0.01,42,random,4,IDENTIFIED,u_t = -0.3357*u +0.2715*u^2*v +0.1408*v -0.0629*lap_v,6,0,1,1.0
+33,schnakenberg_2d,new_structure_existing_grammar,0.01,43,greedy_disagreement,4,BUDGET_EXHAUSTED,NONE,6,0,0,-1.0
+34,schnakenberg_2d,new_structure_existing_grammar,0.01,43,random,3,IDENTIFIED,u_t = -0.4374*1 +0.0835*u +0.4361*v -0.0751*lap_v,6,0,1,3.187217
+35,schnakenberg_2d,new_structure_existing_grammar,0.01,44,greedy_disagreement,4,IDENTIFIED,u_t = -0.0205*u +0.0378*u^2*v,6,0,1,1.0
+36,schnakenberg_2d,new_structure_existing_grammar,0.01,44,random,4,IDENTIFIED,u_t = -0.4618*1 +0.1005*u +0.4441*v -0.0761*lap_v,6,0,1,3.309
+37,sine_diffusion_unreachable,unreachable_operator,0.0,42,greedy_disagreement,2,IDENTIFIED,u_t = -0.5844*u +0.1030*u_xx +0.1524*u^2 +0.0136*u^3,6,0,1,-1.0
+38,sine_diffusion_unreachable,unreachable_operator,0.0,42,random,4,IDENTIFIED,u_t = -0.5844*u +0.1030*u_xx +0.1524*u^2 +0.0136*u^3,6,0,1,-1.0
+39,sine_diffusion_unreachable,unreachable_operator,0.0,43,greedy_disagreement,2,IDENTIFIED,u_t = -0.4972*u +0.0935*u_xx +0.0808*u^2 +0.0252*u^3,6,0,1,-1.0
+40,sine_diffusion_unreachable,unreachable_operator,0.0,43,random,3,IDENTIFIED,u_t = -0.4972*u +0.0935*u_xx +0.0808*u^2 +0.0252*u^3,6,0,1,-1.0
+41,sine_diffusion_unreachable,unreachable_operator,0.0,44,greedy_disagreement,2,IDENTIFIED,u_t = -0.4089*u +0.0870*u_xx -0.0087*u^2 +0.0449*u^3,6,0,1,-1.0
+42,sine_diffusion_unreachable,unreachable_operator,0.0,44,random,2,IDENTIFIED,u_t = -0.4089*u +0.0870*u_xx -0.0087*u^2 +0.0449*u^3,6,0,1,-1.0
+43,sine_diffusion_unreachable,unreachable_operator,0.01,42,greedy_disagreement,2,IDENTIFIED,u_t = -0.2856*u +0.0682*u_xx -0.0798*u^2 +0.0486*u^3,6,0,1,-1.0
+44,sine_diffusion_unreachable,unreachable_operator,0.01,42,random,4,IDENTIFIED,u_t = -0.4061*u +0.1951*u_x +0.0891*u_xx -0.0416*u_xxx -0.2304*u*u_x +0.0411*u^3,6,0,1,-1.0
+45,sine_diffusion_unreachable,unreachable_operator,0.01,43,greedy_disagreement,2,IDENTIFIED,u_t = -0.3119*u +0.0555*u_xx +0.0401*u^2,6,0,1,-1.0
+46,sine_diffusion_unreachable,unreachable_operator,0.01,43,random,3,IDENTIFIED,u_t = -0.3795*u +0.2783*u_x +0.0814*u_xx -0.0606*u_xxx -0.3303*u*u_x +0.0345*u^3,6,0,1,-1.0
+47,sine_diffusion_unreachable,unreachable_operator,0.01,44,greedy_disagreement,2,IDENTIFIED,u_t = -0.4200*u +0.2631*u_x +0.0923*u_xx -0.0573*u_xxx -0.3128*u*u_x +0.0445*u^3,6,0,1,-1.0
+48,sine_diffusion_unreachable,unreachable_operator,0.01,44,random,2,IDENTIFIED,u_t = -0.4200*u +0.2631*u_x +0.0923*u_xx -0.0573*u_xxx -0.3128*u*u_x +0.0445*u^3,6,0,1,-1.0

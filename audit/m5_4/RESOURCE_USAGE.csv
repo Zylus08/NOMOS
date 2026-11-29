@@ -1,0 +1,6 @@
+phase,num_episodes,total_wall_s
+P2_ordering_ablation,900,1009.72
+P3_pool_scaling,288,119.96
+P4_strong_baselines,324,105.95
+P5_blind_transfer,48,0.0
+P6_confidence_calibration,90,0.0
