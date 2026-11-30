@@ -1,0 +1,10 @@
+policy_name,n_evaluated,n_identified,n_correct_id,n_incorrect_id,coverage,selective_risk,risk_ci_95_low,risk_ci_95_high,avg_queries
+Always-Abstain Control,70,0,0,0,0.0,0.0,0.0,0.0,1.0
+BIC-Only Stopping (M5.4),70,50,30,20,0.7143,0.4,0.2641,0.5482,2.7
+NOMOS Passive Adequacy,70,39,38,1,0.5571,0.0256,0.0006,0.1348,3.01
+NOMOS Active Model Criticism,70,38,37,1,0.5429,0.0263,0.0007,0.1381,2.94
+NOMOS Active (tau>=0.00),70,38,37,1,0.5429,0.0263,0.0007,0.1381,2.94
+NOMOS Active (tau>=0.25),70,0,0,0,0.0,0.0,0.0,0.0,2.94
+NOMOS Active (tau>=0.50),70,0,0,0,0.0,0.0,0.0,0.0,2.94
+NOMOS Active (tau>=0.70),70,0,0,0,0.0,0.0,0.0,0.0,2.94
+NOMOS Active (tau>=0.85),70,0,0,0,0.0,0.0,0.0,0.0,2.94

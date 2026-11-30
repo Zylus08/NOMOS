@@ -1,0 +1,7 @@
+condition,burgers_weak_err,burgers_accepted,rational_weak_err,rational_abstained
+"Nominal (Gaussian, Nx=64, T=0.2)",0.06278,False,0.047259,True
+Heavy-Tailed Noise (Student-t df=3),0.118288,False,0.047259,True
+Coarse Grid (Nx=32),0.135182,False,0.093466,True
+Fine Grid (Nx=128),0.043553,False,0.044152,True
+Short Horizon (T=0.05),0.875003,False,0.958915,True
+Extended Horizon (T=0.80),0.009499,True,0.012765,False

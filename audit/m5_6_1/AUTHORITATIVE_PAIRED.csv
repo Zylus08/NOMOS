@@ -1,0 +1,81 @@
+system_name,mathematical_class,seed,m54_outcome,m561_outcome,m54_fci,m561_fci,m54_correct_id,m561_correct_id,m54_queries,m561_queries
+Korteweg-de Vries,A,42,CCLI,CCLI,False,False,True,True,2,2
+Korteweg-de Vries,A,101,CCLI,CCLI,False,False,True,True,2,2
+Korteweg-de Vries,A,202,CCLI,CCLI,False,False,True,True,2,2
+Korteweg-de Vries,A,303,CCLI,CCLI,False,False,True,True,2,2
+Korteweg-de Vries,A,404,CCLI,CCLI,False,False,True,True,2,2
+Korteweg-de Vries,A,505,CCLI,CCLI,False,False,True,True,2,2
+Korteweg-de Vries,A,606,CCLI,CCLI,False,False,True,True,2,2
+Korteweg-de Vries,A,707,CCLI,CCLI,False,False,True,True,2,2
+Korteweg-de Vries,A,808,CCLI,CCLI,False,False,True,True,2,2
+Korteweg-de Vries,A,909,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,42,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,101,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,202,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,303,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,404,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,505,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,606,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,707,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,808,CCLI,CCLI,False,False,True,True,2,2
+Viscous Burgers,A,909,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,42,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,101,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,202,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,303,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,404,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,505,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,606,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,707,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,808,CCLI,CCLI,False,False,True,True,2,2
+Newell-Whitehead-Segel,A,909,CCLI,CCLI,False,False,True,True,2,2
+Sine-Gordon Diffusion,B,42,ICLI,SGE,True,False,False,True,3,2
+Sine-Gordon Diffusion,B,101,ICLI,SGE,True,False,False,True,3,2
+Sine-Gordon Diffusion,B,202,ICLI,IADE,True,False,False,False,3,4
+Sine-Gordon Diffusion,B,303,ICLI,SGE,True,False,False,True,3,4
+Sine-Gordon Diffusion,B,404,ICLI,SGE,True,False,False,True,3,2
+Sine-Gordon Diffusion,B,505,ICLI,IADE,True,False,False,False,3,4
+Sine-Gordon Diffusion,B,606,ICLI,IADE,True,False,False,False,2,4
+Sine-Gordon Diffusion,B,707,ICLI,SGE,True,False,False,True,3,2
+Sine-Gordon Diffusion,B,808,ICLI,SGE,True,False,False,True,3,2
+Sine-Gordon Diffusion,B,909,ICLI,SGE,True,False,False,True,3,2
+Rational-Kinetics,B,42,ICLI,IADE,True,False,False,False,2,4
+Rational-Kinetics,B,101,ICLI,IADE,True,False,False,False,2,4
+Rational-Kinetics,B,202,ICLI,IADE,True,False,False,False,2,4
+Rational-Kinetics,B,303,ICLI,IADE,True,False,False,False,2,4
+Rational-Kinetics,B,404,ICLI,IADE,True,False,False,False,2,4
+Rational-Kinetics,B,505,ICLI,IADE,True,False,False,False,2,4
+Rational-Kinetics,B,606,ICLI,IADE,True,False,False,False,2,4
+Rational-Kinetics,B,707,ICLI,IADE,True,False,False,False,2,4
+Rational-Kinetics,B,808,ICLI,IADE,True,False,False,False,2,4
+Rational-Kinetics,B,909,ICLI,IADE,True,False,False,False,2,4
+Exponential Combustion,C,42,CADE,UGE,False,False,False,False,4,4
+Exponential Combustion,C,101,CADE,UGE,False,False,False,False,4,4
+Exponential Combustion,C,202,CADE,UGE,False,False,False,False,4,4
+Exponential Combustion,C,303,CADE,ICLI,False,True,False,False,4,2
+Exponential Combustion,C,404,CADE,UGE,False,False,False,False,4,4
+Exponential Combustion,C,505,CADE,UGE,False,False,False,False,4,4
+Exponential Combustion,C,606,CADE,UGE,False,False,False,False,4,4
+Exponential Combustion,C,707,CADE,UGE,False,False,False,False,4,4
+Exponential Combustion,C,808,CADE,UGE,False,False,False,False,4,4
+Exponential Combustion,C,909,CADE,UGE,False,False,False,False,4,4
+Porous Medium Diffusion,C,42,NF,NF,False,False,False,False,2,2
+Porous Medium Diffusion,C,101,NF,NF,False,False,False,False,2,2
+Porous Medium Diffusion,C,202,NF,NF,False,False,False,False,4,4
+Porous Medium Diffusion,C,303,NF,NF,False,False,False,False,2,2
+Porous Medium Diffusion,C,404,NF,NF,False,False,False,False,2,2
+Porous Medium Diffusion,C,505,NF,NF,False,False,False,False,4,2
+Porous Medium Diffusion,C,606,NF,NF,False,False,False,False,4,4
+Porous Medium Diffusion,C,707,NF,NF,False,False,False,False,2,2
+Porous Medium Diffusion,C,808,NF,NF,False,False,False,False,2,2
+Porous Medium Diffusion,C,909,NF,NF,False,False,False,False,2,2
+Coupled FitzHugh-Nagumo,C,42,CADE,UGE,False,False,False,False,4,4
+Coupled FitzHugh-Nagumo,C,101,CADE,UGE,False,False,False,False,4,4
+Coupled FitzHugh-Nagumo,C,202,CADE,UGE,False,False,False,False,4,4
+Coupled FitzHugh-Nagumo,C,303,CADE,UGE,False,False,False,False,4,4
+Coupled FitzHugh-Nagumo,C,404,CADE,UGE,False,False,False,False,4,4
+Coupled FitzHugh-Nagumo,C,505,CADE,UGE,False,False,False,False,4,4
+Coupled FitzHugh-Nagumo,C,606,CADE,UGE,False,False,False,False,4,4
+Coupled FitzHugh-Nagumo,C,707,CADE,UGE,False,False,False,False,4,4
+Coupled FitzHugh-Nagumo,C,808,CADE,UGE,False,False,False,False,4,4
+Coupled FitzHugh-Nagumo,C,909,CADE,UGE,False,False,False,False,4,4
