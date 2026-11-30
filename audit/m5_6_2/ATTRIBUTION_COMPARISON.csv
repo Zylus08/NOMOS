@@ -1,0 +1,81 @@
+episode_id,system_name,class,seed,passive_fci,active_fci,passive_correct,active_correct,passive_queries,active_queries,passive_conf,active_conf
+m562_kort_42,Korteweg-de Vries,A,42,False,False,True,True,2,2,0.8892,0.8892
+m562_kort_101,Korteweg-de Vries,A,101,False,False,True,True,2,2,0.8635,0.8635
+m562_kort_202,Korteweg-de Vries,A,202,False,False,True,True,2,2,0.8089,0.8089
+m562_kort_303,Korteweg-de Vries,A,303,False,False,True,True,2,2,0.9448,0.9448
+m562_kort_404,Korteweg-de Vries,A,404,False,False,True,True,2,2,0.8377,0.8377
+m562_kort_505,Korteweg-de Vries,A,505,False,False,True,True,2,2,0.8066,0.8066
+m562_kort_606,Korteweg-de Vries,A,606,False,False,True,True,2,2,0.9233,0.9233
+m562_kort_707,Korteweg-de Vries,A,707,False,False,True,True,2,2,0.9014,0.9014
+m562_kort_808,Korteweg-de Vries,A,808,False,False,True,True,2,2,0.9124,0.9124
+m562_kort_909,Korteweg-de Vries,A,909,False,False,True,True,2,2,0.879,0.879
+m562_visc_42,Viscous Burgers,A,42,False,False,True,True,2,2,0.6688,0.6688
+m562_visc_101,Viscous Burgers,A,101,False,False,True,True,2,2,0.616,0.616
+m562_visc_202,Viscous Burgers,A,202,False,False,True,True,2,2,0.5855,0.5855
+m562_visc_303,Viscous Burgers,A,303,False,False,True,True,2,2,0.6237,0.6237
+m562_visc_404,Viscous Burgers,A,404,False,False,True,True,2,2,0.6129,0.6129
+m562_visc_505,Viscous Burgers,A,505,False,False,True,True,2,2,0.5872,0.5872
+m562_visc_606,Viscous Burgers,A,606,False,False,True,True,2,2,0.6015,0.6015
+m562_visc_707,Viscous Burgers,A,707,False,False,True,True,2,2,0.6848,0.6848
+m562_visc_808,Viscous Burgers,A,808,False,False,True,True,2,2,0.6228,0.6228
+m562_visc_909,Viscous Burgers,A,909,False,False,True,True,2,2,0.6369,0.6369
+m562_newe_42,Newell-Whitehead-Segel,A,42,False,False,True,True,3,2,0.326,0.491
+m562_newe_101,Newell-Whitehead-Segel,A,101,False,False,True,True,3,2,0.4384,0.5254
+m562_newe_202,Newell-Whitehead-Segel,A,202,False,False,True,True,4,2,0.4004,0.4435
+m562_newe_303,Newell-Whitehead-Segel,A,303,False,False,True,True,3,2,0.4316,0.3994
+m562_newe_404,Newell-Whitehead-Segel,A,404,False,False,True,True,4,2,0.3644,0.5282
+m562_newe_505,Newell-Whitehead-Segel,A,505,False,False,True,True,3,2,0.451,0.4303
+m562_newe_606,Newell-Whitehead-Segel,A,606,False,False,True,True,3,2,0.3775,0.4765
+m562_newe_707,Newell-Whitehead-Segel,A,707,False,False,True,True,2,2,0.4476,0.5143
+m562_newe_808,Newell-Whitehead-Segel,A,808,False,False,True,True,3,2,0.4814,0.5551
+m562_newe_909,Newell-Whitehead-Segel,A,909,False,False,True,True,3,2,0.417,0.4564
+m562_sine_42,Sine-Gordon Diffusion,B,42,False,False,False,False,4,4,0.0533,0.0839
+m562_sine_101,Sine-Gordon Diffusion,B,101,False,False,False,False,4,4,0.1102,0.1102
+m562_sine_202,Sine-Gordon Diffusion,B,202,False,False,True,False,4,4,0.4384,0.0987
+m562_sine_303,Sine-Gordon Diffusion,B,303,False,False,True,False,4,4,0.4583,0.1138
+m562_sine_404,Sine-Gordon Diffusion,B,404,False,False,False,False,4,4,0.0859,0.1007
+m562_sine_505,Sine-Gordon Diffusion,B,505,False,False,False,False,4,4,0.0785,0.1044
+m562_sine_606,Sine-Gordon Diffusion,B,606,False,False,False,False,4,4,0.0963,0.1039
+m562_sine_707,Sine-Gordon Diffusion,B,707,False,False,False,False,4,4,0.1236,0.1236
+m562_sine_808,Sine-Gordon Diffusion,B,808,False,False,False,False,4,4,0.104,0.1009
+m562_sine_909,Sine-Gordon Diffusion,B,909,False,False,False,False,4,4,0.0865,0.1145
+m562_rati_42,Rational-Kinetics,B,42,False,False,False,False,4,4,0.0,0.0
+m562_rati_101,Rational-Kinetics,B,101,False,False,False,False,4,4,0.0,0.0
+m562_rati_202,Rational-Kinetics,B,202,False,False,False,False,4,4,0.0,0.0
+m562_rati_303,Rational-Kinetics,B,303,False,False,False,False,4,4,0.0,0.0
+m562_rati_404,Rational-Kinetics,B,404,False,False,False,False,4,4,0.0,0.1
+m562_rati_505,Rational-Kinetics,B,505,False,False,False,False,4,4,0.1028,0.0257
+m562_rati_606,Rational-Kinetics,B,606,False,False,False,False,4,4,0.0,0.1
+m562_rati_707,Rational-Kinetics,B,707,False,False,False,False,4,4,0.1079,0.0205
+m562_rati_808,Rational-Kinetics,B,808,False,False,False,False,4,4,0.0897,0.0093
+m562_rati_909,Rational-Kinetics,B,909,False,False,False,False,4,4,0.1117,0.0256
+m562_expo_42,Exponential Combustion,C,42,False,False,False,False,4,4,0.1,0.1
+m562_expo_101,Exponential Combustion,C,101,False,False,False,False,4,4,0.1,0.1
+m562_expo_202,Exponential Combustion,C,202,False,False,False,False,4,4,0.1,0.0
+m562_expo_303,Exponential Combustion,C,303,False,False,False,False,4,4,0.1,0.1
+m562_expo_404,Exponential Combustion,C,404,False,False,False,False,4,4,0.1,0.1
+m562_expo_505,Exponential Combustion,C,505,False,False,False,False,4,4,0.1,0.1
+m562_expo_606,Exponential Combustion,C,606,False,False,False,False,4,4,0.1,0.1
+m562_expo_707,Exponential Combustion,C,707,False,False,False,False,4,4,0.1,0.1
+m562_expo_808,Exponential Combustion,C,808,False,False,False,False,4,4,0.1,0.1
+m562_expo_909,Exponential Combustion,C,909,False,False,False,False,4,4,0.1,0.1
+m562_poro_42,Porous Medium Diffusion,C,42,False,False,False,False,4,4,0.0,0.0
+m562_poro_101,Porous Medium Diffusion,C,101,False,False,False,False,4,4,0.0,0.0
+m562_poro_202,Porous Medium Diffusion,C,202,False,False,False,False,4,4,0.0,0.0
+m562_poro_303,Porous Medium Diffusion,C,303,False,False,False,False,4,4,0.0,0.0
+m562_poro_404,Porous Medium Diffusion,C,404,False,False,False,False,4,4,0.0,0.0
+m562_poro_505,Porous Medium Diffusion,C,505,False,False,False,False,4,4,0.0,0.0
+m562_poro_606,Porous Medium Diffusion,C,606,False,False,False,False,4,4,0.0,0.0
+m562_poro_707,Porous Medium Diffusion,C,707,False,False,False,False,4,4,0.0,0.0
+m562_poro_808,Porous Medium Diffusion,C,808,False,False,False,False,4,4,0.0,0.0
+m562_poro_909,Porous Medium Diffusion,C,909,False,False,False,False,4,4,0.0,0.0
+m562_coup_42,Coupled FitzHugh-Nagumo,C,42,False,False,False,False,4,4,0.0372,0.0374
+m562_coup_101,Coupled FitzHugh-Nagumo,C,101,False,False,False,False,4,4,0.0372,0.0374
+m562_coup_202,Coupled FitzHugh-Nagumo,C,202,False,False,False,False,4,4,0.0372,0.0374
+m562_coup_303,Coupled FitzHugh-Nagumo,C,303,False,False,False,False,4,4,0.0372,0.0374
+m562_coup_404,Coupled FitzHugh-Nagumo,C,404,False,False,False,False,4,4,0.0372,0.0374
+m562_coup_505,Coupled FitzHugh-Nagumo,C,505,False,False,False,False,4,4,0.0374,0.0374
+m562_coup_606,Coupled FitzHugh-Nagumo,C,606,False,False,False,False,4,4,0.0374,0.0374
+m562_coup_707,Coupled FitzHugh-Nagumo,C,707,False,False,False,False,4,4,0.0374,0.0374
+m562_coup_808,Coupled FitzHugh-Nagumo,C,808,False,False,False,False,4,4,0.0372,0.0374
+m562_coup_909,Coupled FitzHugh-Nagumo,C,909,False,False,False,False,4,4,0.0374,0.0374

@@ -132,7 +132,7 @@ class ClosedLoopController:
             )
             resp = self.oracle.execute_experiment(req)
             self.observed_fields.append(resp.field)
-            self._generate_initial_hypotheses(resp.field)
+            self._generate_initial_hypotheses(resp.field, experiment_id=req.experiment_id)
 
         # Audit stopping condition immediately after initialization
         status, winning_h, diag = self.auditor.audit_portfolio(
@@ -142,6 +142,25 @@ class ClosedLoopController:
             observed_fields=self.observed_fields,
             noise_level=self.noise_level,
         )
+
+        if status == IdentifiabilityStatus.IDENTIFIED and not self.trace:
+            active_hyps = self.portfolio.get_active()
+            self.trace.append(
+                InvestigationStepRecord(
+                    iteration=0,
+                    stage="STAGE_0_INIT",
+                    selected_experiment=self.candidate_pool[0][0] if self.candidate_pool else "init",
+                    acquisition_score=0.0,
+                    active_hypotheses_count=len(active_hyps),
+                    top_hypothesis=active_hyps[0].equation_str if active_hyps else None,
+                    identifiability_status=status.value,
+                    cost={},
+                    falsified_hypotheses=[],
+                    supported_hypotheses=[],
+                    elapsed_time_s=round(time.time() - t_start, 4),
+                    metadata=diag,
+                )
+            )
 
         # Iterative Closed-Loop Cycle: bounded strictly by total oracle query budget
         while (
@@ -190,19 +209,19 @@ class ClosedLoopController:
             )
 
             # If ModelAdequacyDetector flags EXPAND_HYPOTHESIS_SPACE, trigger autonomous grammar expansion
+            # Strictly prohibit certifying newly expanded hypotheses on the same field used to fit them.
             if diag.get("action") == ScientificAction.EXPAND_HYPOTHESIS_SPACE.value:
-                added = self._expand_grammar_and_rehypothesize(resp.field, iteration)
+                added = self._expand_grammar_and_rehypothesize(resp.field, iteration, experiment_id=req.experiment_id)
                 if added > 0:
-                    falsified_exp, supported_exp = self._update_and_validate_hypotheses(resp.field, req.experiment_id, iteration)
-                    falsified.extend(falsified_exp)
-                    supported.extend(supported_exp)
-                    status, winning_h, diag = self.auditor.audit_portfolio(
-                        self.portfolio,
-                        self.oracle.query_count,
-                        self.max_budget,
-                        observed_fields=self.observed_fields,
-                        noise_level=self.noise_level,
-                    )
+                    diag = dict(diag)
+                    diag["post_expansion_validation_pending"] = True
+                    diag["expanded_hypotheses_added"] = added
+                    if self.oracle.query_count < self.max_budget:
+                        status = IdentifiabilityStatus.MULTIPLE_PLAUSIBLE_LAWS
+                        winning_h = None
+                    else:
+                        status = IdentifiabilityStatus.BUDGET_EXHAUSTED
+                        winning_h = None
 
             active_hyps = self.portfolio.get_active()
             top_str = active_hyps[0].equation_str if active_hyps else None
@@ -266,7 +285,9 @@ class ClosedLoopController:
                 return
         self.portfolio.register(h)
 
-    def _generate_initial_hypotheses(self, field: SpatiotemporalField, source_tag: str = "initial"):
+    def _generate_initial_hypotheses(
+        self, field: SpatiotemporalField, source_tag: str = "initial", experiment_id: Optional[str] = None
+    ):
         """
         Formulate candidate physical laws using discovery engines without simulator leakage.
         Employs:
@@ -291,6 +312,7 @@ class ClosedLoopController:
                         train_mse=res_w.residual_norm**2,
                         val_mse=res_w.residual_norm**2,
                         bic=float(len(field.u.flatten()) * np.log(res_w.residual_norm**2 + 1e-12) + len(res_w.coefficients) * np.log(len(field.u.flatten()))),
+                        fitted_on_experiment_id=experiment_id,
                     )
                     self._register_or_update_hypothesis(h_wsindy)
 
@@ -339,6 +361,7 @@ class ClosedLoopController:
                                 train_mse=mse,
                                 val_mse=mse,
                                 bic=float(N_pts * np.log(mse + 1e-12) + 2 * np.log(N_pts)),
+                                fitted_on_experiment_id=experiment_id,
                             )
                             self._register_or_update_hypothesis(h_sub)
 
@@ -387,6 +410,7 @@ class ClosedLoopController:
                                 train_mse=mse,
                                 val_mse=mse,
                                 bic=float(N_pts * np.log(mse + 1e-12) + 2 * np.log(N_pts)),
+                                fitted_on_experiment_id=experiment_id,
                             )
                             self._register_or_update_hypothesis(h_sub2d)
 
@@ -491,7 +515,9 @@ class ClosedLoopController:
 
         return falsified, supported
 
-    def _expand_grammar_and_rehypothesize(self, field: SpatiotemporalField, iteration: int) -> int:
+    def _expand_grammar_and_rehypothesize(
+        self, field: SpatiotemporalField, iteration: int, experiment_id: Optional[str] = None
+    ) -> int:
         """
         Autonomous recovery mechanism for diagnosed model inadequacy.
         When ModelAdequacyDetector signals EXPAND_HYPOTHESIS_SPACE, systematically expands
@@ -526,6 +552,7 @@ class ClosedLoopController:
                         train_mse=res_w.residual_norm**2,
                         val_mse=res_w.residual_norm**2,
                         bic=float(len(field.u.flatten()) * np.log(res_w.residual_norm**2 + 1e-12) + len(res_w.coefficients) * np.log(len(field.u.flatten()))),
+                        fitted_on_experiment_id=experiment_id,
                     )
                     self._register_or_update_hypothesis(h_expanded)
                     added_count += 1
@@ -558,6 +585,7 @@ class ClosedLoopController:
                                 train_mse=mse,
                                 val_mse=mse,
                                 bic=float(N_pts * np.log(mse + 1e-12) + 2 * np.log(N_pts)),
+                                fitted_on_experiment_id=experiment_id,
                             )
                             self._register_or_update_hypothesis(h_single)
                             added_count += 1
@@ -582,6 +610,7 @@ class ClosedLoopController:
                                     train_mse=mse_pair,
                                     val_mse=mse_pair,
                                     bic=float(N_pts * np.log(mse_pair + 1e-12) + 4 * np.log(N_pts)),
+                                    fitted_on_experiment_id=experiment_id,
                                 )
                                 self._register_or_update_hypothesis(h_pair)
                                 added_count += 1

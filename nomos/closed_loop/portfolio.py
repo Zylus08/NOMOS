@@ -52,6 +52,7 @@ class ScientificHypothesis:
     status: HypothesisStatus = HypothesisStatus.ACTIVE
     version: int = 1
     created_at: float = field(default_factory=time.time)
+    fitted_on_experiment_id: Optional[str] = None
     lineage_notes: List[str] = field(default_factory=list)
 
     def to_dict(self) -> Dict[str, Any]:
